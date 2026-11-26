@@ -158,7 +158,7 @@ body.page-home .px-sr{position:absolute;width:1px;height:1px;overflow:hidden;cli
 body.page-home .skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--color-text);color:var(--color-bg);padding:8px 12px;border-radius:4px}
 body.page-home .skip:focus{left:8px}
 body.page-home a:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px;border-radius:4px}
-body.page-home .track{height:400svh;position:relative}
+body.page-home .track{height:320svh;position:relative}   /* kürzer seit 26.11.: nur Pixel-Schrift und Projekte-Ordner */
 body.page-home .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 body.page-home canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 body.page-home header{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:flex-end;gap:16px;padding:clamp(16px,2.6vw,32px) var(--gutter);font-size:.95rem;line-height:1.35}
@@ -206,27 +206,9 @@ body.page-home .folder,body.page-home .folder.zoom{transition:none}
 body.page-home header{justify-content:space-between!important;align-items:center}
 body.page-home .badge{display:inline-flex;align-items:center;gap:.6em;margin:0;font-family:var(--font-mono);font-size:.85rem;color:var(--color-text);border:1px solid var(--color-muted);border-radius:999px;padding:.35em .9em}
 body.page-home .badge i{width:7px;height:7px;border-radius:50%;background:var(--color-live)}
-body.page-home .beat{position:absolute;left:var(--gutter);right:var(--gutter);z-index:2;opacity:0;pointer-events:none}
-body.page-home .beat.on{pointer-events:auto}
-body.page-home .beat-code{top:44%;display:flex;justify-content:center}
-body.page-home .codewin{width:min(640px,100%);background:var(--color-panel);border:1px solid var(--color-panel-line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-panel)}
-body.page-home .codewin-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--color-panel-line);font-family:var(--font-mono);font-size:.8rem;color:var(--color-muted)}
-body.page-home .dots{display:flex;gap:6px}
-body.page-home .dots i{width:10px;height:10px;border-radius:50%;background:var(--color-panel-line)}
-body.page-home .codewin-file{flex:1}
-body.page-home .tabs{display:flex;gap:4px}
-body.page-home .tabs button{font:inherit;color:var(--color-muted);background:none;border:1px solid transparent;border-radius:6px;padding:4px 10px;min-height:32px;cursor:pointer}
-body.page-home .tabs button[aria-selected="true"]{color:var(--color-text);border-color:var(--color-panel-line)}
-body.page-home .tabs button:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-body.page-home .code{margin:0;padding:18px 20px 22px;font-family:var(--font-mono);font-size:clamp(.8rem,1.05vw,.95rem);line-height:1.65;color:var(--color-text);white-space:pre;overflow-x:auto;min-height:13.5em}
-body.page-home .code .k{color:var(--color-key)}
-body.page-home .code .s{color:var(--color-string)}
-body.page-home .code .p{color:var(--color-muted)}
-body.page-home .code .d{color:var(--color-decl)}
-body.page-home .plain{margin:0;padding:18px 20px 22px;font-family:var(--font-mono);font-size:clamp(.8rem,1.05vw,.95rem);line-height:1.65;color:var(--color-text);min-height:13.5em}
-body.page-home .plain p{margin:0}
-body.page-home .plain p+p{margin-top:.6em;color:var(--color-muted)}
 body.page-home .folders{transform-origin:50% 50%}
+/* Beschriftung „Projekte“ erscheint erst, wenn der Ordner groß genug ist (--lab kommt aus dem Skript) */
+body.page-home .folder span{opacity:var(--lab,1)}
 body.page-home header nav a,body.page-home .badge{white-space:nowrap}
 @media (max-width:700px){
 body.page-home .badge .loc{display:none}
@@ -243,7 +225,6 @@ body.page-home header nav .sound{font:inherit;color:var(--color-muted);backgroun
 body.page-home header nav .sound[aria-pressed="true"]{color:var(--color-text)}
 body.page-home header nav .sound:hover{text-decoration:underline;text-underline-offset:4px}
 body.page-home header nav .sound:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:4px}
-body.page-home .beat-code{transform-origin:50% 30%}
 @media (max-width:700px){
 body.page-home header{flex-wrap:wrap;row-gap:6px}
 body.page-home header nav{margin-left:auto}

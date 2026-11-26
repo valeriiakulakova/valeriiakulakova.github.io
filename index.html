@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Valeriia Kulakova · product builder</title>
 <meta name="description" content="Valeriia Kulakova, Product Builder für UX/UI aus München.">
-<link rel="stylesheet" href="style.css?v=5b609259">
+<link rel="stylesheet" href="style.css?v=5255acae">
 <script src="nav.js?v=debee6c0"></script>
 <script src="cursor.js?v=5340a399"></script>
 </head>
@@ -28,27 +28,13 @@
     </main>
     <div class="hint" id="hint" aria-hidden="true">( scrollen ↓ )</div>
 
-    <!-- 2 · Das Porträt wird zu „DESIGN + CODE + AI“, darunter ein Code-Fenster (nur Code, kein Text-Reiter) -->
-    <section class="beat beat-code" id="who" aria-labelledby="who-title">
-      <h2 class="sr" id="who-title">design + code + ai</h2>
-      <div class="codewin">
-        <div class="codewin-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="codewin-file" aria-hidden="true">valeriia.js</span>
-        </div>
-        <pre class="code" id="view-code"><code id="codeOut"></code></pre>
-      </div>
-    </section>
-
-    <!-- 4 · Ordner: kommen klein und wachsen auf normale Größe -->
+    <!-- 2 · Das Porträt wird zu „DESIGN + CODE + AI“; in der Mitte erscheint klein der Projekte-Ordner
+         und wächst beim Weiterscrollen auf dich zu, während die Schrift an dir vorbeifliegt -->
+    <h2 class="sr">design + code + ai</h2>
     <nav class="folders" id="folders" aria-label="Ordner">
       <a class="folder" href="projekte.html" id="ordner">
         <svg viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--folder-front-top)"/><stop offset="1" style="stop-color:var(--folder-front-bottom)"/></linearGradient></defs><path d="M4 12a7 7 0 0 1 7-7h28a7 7 0 0 1 5 2l6 6h59a7 7 0 0 1 7 7v10H4z" style="fill:var(--folder-back)"/><rect x="4" y="22" width="112" height="70" rx="7" fill="url(#ff)"/><rect x="4" y="22" width="112" height="2" rx="1" style="fill:var(--folder-edge)"/></svg>
         <span>Projekte</span>
-      </a>
-      <a class="folder" href="about.html">
-        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M4 12a7 7 0 0 1 7-7h28a7 7 0 0 1 5 2l6 6h59a7 7 0 0 1 7 7v10H4z" style="fill:var(--folder-back)"/><rect x="4" y="22" width="112" height="70" rx="7" fill="url(#ff)"/><rect x="4" y="22" width="112" height="2" rx="1" style="fill:var(--folder-edge)"/></svg>
-        <span>Über mich</span>
       </a>
     </nav>
     <footer class="legal"><a href="impressum.html">( impressum )</a><a href="datenschutz.html">( datenschutz )</a></footer>
@@ -66,17 +52,15 @@
   const cv=document.getElementById('c'), ctx=cv.getContext('2d');
   const track=document.getElementById('track'), folders=document.getElementById('folders');
   const intro=document.getElementById('intro'), hint=document.getElementById('hint');
-  const who=document.getElementById('who');
   let W=0,H=0,dpr=1,cell=4,ox=0,oy=0;
 
   /* Ablauf beim Scrollen (Anteil der Strecke 0 … 1)
-     0.00–0.20  sofort beim ersten Scrollen: Pixel fliegen zu „DESIGN + CODE + AI“
-     0.20–0.26  Schrift steht still
-     0.24–0.34  erst dann öffnet sich das Code-Fenster und tippt
-     0.34–0.50  alles steht, Zeit zum Lesen
-     0.50–0.70  Schrift und Fenster lösen sich langsam auf
-     0.64–0.90  Ordner kommen klein und wachsen auf normale Größe */
-  const T={morphIn:[0.0,0.2], whoIn:[0.24,0.34], out:[0.5,0.7], folders:[0.64,0.9]};
+     0.00–0.22  sofort beim ersten Scrollen: Pixel fliegen zu „DESIGN + CODE + AI“
+     0.18–0.28  in der Mitte erscheint klein der Projekte-Ordner
+     0.28–0.86  der Ordner wächst auf dich zu; ab 0.40 fliegt die Schrift an dir vorbei und verblasst
+     0.86–1.00  der Ordner steht groß, „Projekte“ darunter, Klick öffnet die Projekte */
+  const T={morphIn:[0.0,0.22], out:[0.4,0.66], fIn:[0.18,0.28], grow:[0.28,0.86]};
+  const F0=0.14, F1=2.1;   // Größe des Ordners: winzig am Anfang, groß am Ende
 
   const P=[];
   for(let y=0;y<CROP;y++)for(let x=0;x<GW;x++){
@@ -141,7 +125,7 @@
   // Sichtbarkeit eines Fensters mit weichen Kanten
   const win=(p,a,b,e)=>Math.min(clamp((p-a)/e),clamp((b-p)/e));
 
-  let typedStarted=false, typedDone=false, lastP=0;
+  let lastP=0;
   function frame(){
     const p=progress();
     ctx.clearRect(0,0,W,H);
@@ -180,56 +164,17 @@
     const fade=1-ease(span(p,[0.0,0.06]));
     intro.style.opacity=fade; hint.style.opacity=fade;
 
-    // $ whoami
-    // Fenster: kommt von unten, bewegt sich beim Lesen leicht nach vorne, blendet am Ende einfach aus
-    const wIn=ease(span(p,T.whoIn)), drift=reduce?0:easeIO(span(p,[T.whoIn[1],T.out[0]+0.06]));
-    const wv=Math.min(wIn,1-ease(span(p,[T.out[0],T.out[0]+0.08])));
-    who.style.opacity=wv;
-    who.style.transform='translateY('+((1-wIn)*28-drift*10)+'px) scale('+(1+drift*0.07)+')';
-    // Ist das Fenster wieder weg, wird beim nächsten Mal neu getippt
-    if(wv<0.02&&typedStarted){typedStarted=false;typing++;renderCode(0);}
-    who.classList.toggle('on',wv>0.5);
-    if(wv>0.5&&!typedStarted){typedStarted=true;typeCode();}
-
-
-    // Ordner: klein → normale Größe
-    const fo=ease(span(p,T.folders));
-    folders.style.opacity=Math.min(1,fo*2.5);
-    folders.style.transform='scale('+(0.22+0.78*fo)+')';
-    folders.classList.toggle('on',fo>0.8);
-    const moving=(p<T.morphIn[1]+0.02)||(p>T.out[0]-0.02&&p<T.out[1]+0.02);
+    // Ordner: erscheint winzig in der Mitte und wächst auf dich zu; die Beschriftung kommt erst, wenn er groß genug ist
+    const fv=reduce?(p>0.2?1:0):ease(span(p,T.fIn));
+    const g=reduce?(p>0.3?1:0):easeIO(span(p,T.grow));
+    folders.style.opacity=fv;
+    folders.style.transform='scale('+(F0+(F1-F0)*g)+')';
+    folders.style.setProperty('--lab',clamp((g-0.45)/0.3));
+    folders.classList.toggle('on',g>0.55);
+    const moving=(p<T.morphIn[1]+0.02)||(p>T.grow[0]-0.02&&p<T.grow[1]+0.02);
     Sound.motion(moving?Math.abs(p-lastP)*60:0); lastP=p;
     requestAnimationFrame(frame);
   }
-
-  // Code-Fenster: gültiges JavaScript, Zeichen für Zeichen getippt, mit Farben pro Wortart
-  const CODE=[
-    ['d','const '],['','valeriia '],['p','= {\n'],
-    ['k','  is'],['p',':       '],['s','"a product builder"'],['p',',\n'],
-    ['k','  was'],['p',':      ['],['s','"developer"'],['p',', '],['s','"scrum master"'],['p',',\n             '],['s','"proxy product owner"'],['p','],\n'],
-    ['k','  learns'],['p',':   '],['s','"ai-enhanced design"'],['p',',\n'],
-    ['k','  looksFor'],['p',': ['],['s','"product owner"'],['p',', '],['s','"product builder ux/ui"'],['p','],\n'],
-    ['k','  livesIn'],['p',':  '],['s','"munich"'],['p',',\n'],
-    ['p','};']
-  ];
-  const out=document.getElementById('codeOut');
-  function renderCode(n){ // n = Anzahl sichtbarer Zeichen
-    out.textContent=''; let left=n;
-    for(const [c,t] of CODE){
-      if(left<=0) break;
-      const part=t.slice(0,left); left-=part.length;
-      const sp=document.createElement('span'); if(c) sp.className=c; sp.textContent=part; out.appendChild(sp);
-    }
-  }
-  const TOTAL=CODE.reduce((a,[,t])=>a+t.length,0);
-  renderCode(reduce?TOTAL:0);              // bei weniger Bewegung: alles sofort da
-  let typing=0;
-  function typeCode(){
-    if(reduce){renderCode(TOTAL);return;}
-    const id=++typing; let n=0; renderCode(0);
-    (function tick(){ if(id!==typing) return; n+=3; renderCode(n); if(n%2) Sound.key(); if(n<TOTAL) setTimeout(tick,12); else typedDone=true; })();
-  }
-
 
   document.querySelectorAll('.folder').forEach(a=>a.addEventListener('pointerenter',()=>Sound.hover()));
   document.querySelectorAll('.folder').forEach(a=>a.addEventListener('click',e=>{
@@ -242,7 +187,7 @@
   window.addEventListener('pageshow',()=>{
     document.querySelectorAll('.folder.zoom').forEach(a=>a.classList.remove('zoom'));
     document.querySelector('.stage').classList.remove('leaving');
-    scrollTo(0,0); typedStarted=false; typing++; renderCode(0); lastP=0;
+    scrollTo(0,0); lastP=0;
     Sound.resume();
   });
   window.addEventListener('resize',resize);
