@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1">
+<title>Portfolio · Case Study · Valeriia Kulakova</title>
+<meta name="description" content="How Valeriia Kulakova designed her own website and built it with Claude Code: HTML, CSS and JavaScript, no framework.">
+<link rel="stylesheet" href="style.css?v=20feb5c7">
+<script src="nav.js?v=b4880cdd"></script>
+<script src="cursor.js?v=ee5aef79"></script>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-case page-pf">
+<a class="skip" href="#case">Skip to content</a>
+
+<!-- Hero: same layout and sizes as the ReSway case; screen recording of the home page in a dark frame -->
+<header class="hero3" id="hero">
+  <div class="h3-top">
+    <h1 class="h3-logo pf-logo"><span data-pixel>Portfolio</span></h1>
+    <nav aria-label="Main navigation"><a href="index-en.html">( home )</a><a href="projekte-en.html" aria-current="true">( projects )</a><a href="about-en.html">( about )</a><a href="contact-en.html">( contact )</a></nav>
+  </div>
+  <div class="h3-kick">
+    <div class="h3-what"><p class="label">Case 02 · Web · Design + Code</p><p class="h3-sub">My own website. Designed, written and built with Claude Code.</p></div>
+    <span class="kick-btns pf-links"><a class="pf-btn pf-btn-solid" href="index-en.html">( view the site → )</a><a class="pf-btn" href="https://github.com/valeriiakulakova/valeriiakulakova.github.io" rel="noopener">( source code on github ↗ )</a></span>
+  </div>
+
+  <div class="pf-stage">
+    <img class="pf-bg" src="media/portfolio/startseite-poster.jpg" width="1600" height="896" alt="">
+    <figure class="pf-frame">
+      <video id="pfVid" width="1920" height="1076" muted loop playsinline preload="auto" poster="media/portfolio/startseite-poster.jpg" aria-label="Silent screen recording of the home page: as you scroll, the pixel portrait turns into “DESIGN + CODE + AI”, and a code window below types a short intro.">
+        <source src="media/portfolio/startseite-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+        <source src="media/portfolio/startseite-720.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="pf-play" id="pfPlay" aria-pressed="false">( pause )</button>
+    </figure>
+  </div>
+
+  <dl class="h3-meta pf-meta">
+    <div><dt>Year</dt><dd>2026</dd></div>
+    <div><dt>Status</dt><dd>Live</dd></div>
+    <div><dt>Type</dt><dd>Personal project</dd></div>
+    <div><dt>Stack</dt><dd>HTML · CSS · JavaScript · Web Audio</dd></div>
+    <div><dt>AI</dt><dd>Claude Code</dd></div>
+  </dl>
+</header>
+
+<main id="case">
+  <section class="sec paper">
+    <p>[PLACEHOLDER · The rest of the case study follows here: the idea, how I build with AI, design system, tech, learnings.]</p>
+  </section>
+  <footer class="legal"><a href="impressum.html">( legal notice )</a><a href="datenschutz.html">( privacy )</a></footer>
+</main>
+
+<script src="sound.js?v=02389896"></script>
+<script src="pixel.js?v=55c267be"></script>
+<script>
+/* Hero video: plays muted in a loop; pause button for motion longer than 5 s.
+   With reduced motion it does not autoplay and the button starts it instead. */
+(function(){
+  const v=document.getElementById('pfVid'), b=document.getElementById('pfPlay');
+  if(!v||!b) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label=()=>{ const on=!v.paused; b.textContent=on?'( pause )':'( play )'; b.setAttribute('aria-pressed',String(!on)); };
+  b.addEventListener('click',()=>{ if(v.paused) v.play().catch(()=>{}); else v.pause(); });
+  v.addEventListener('play',label); v.addEventListener('pause',label);
+  if(!reduce) v.play().catch(label);
+  label();
+})();
+</script>
+</body>
+</html>
