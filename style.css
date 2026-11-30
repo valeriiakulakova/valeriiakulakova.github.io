@@ -1403,6 +1403,9 @@ body.page-pf .pf-run:hover .pf-track,body.page-pf.pf-still .pf-track{animation-p
 body.page-pf .pf-src{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;font-family:var(--font-mono);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pf-on-dark);background:var(--pf-stage-bg);text-decoration:none;border-radius:var(--radius-s)}
 body.page-pf .pf-src svg{width:18px;height:18px;fill:currentColor}
 body.page-pf .pf-src:hover{text-decoration:underline;text-underline-offset:5px}
+body.page-pf .pf-meta{max-width:1100px;margin:var(--space-4) auto 0;grid-template-columns:repeat(3,1fr)}
+body.page-pf .pf-about{max-width:calc(1100px + 2 * var(--gutter));margin:0 auto}
+body.page-pf .pf-lead{margin-top:var(--space-2);font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.25;letter-spacing:-.01em;color:var(--rs-ink);max-width:34ch}
 body.page-pf .pf-rest{color:var(--rs-muted)}
 @media (prefers-reduced-motion:reduce){body.page-pf .pf-track{animation:none}}
 @media (max-width:700px){
@@ -1415,4 +1418,5 @@ body.page-pf .pf-rest{color:var(--rs-muted)}
   body.page-pf .pf-bar{flex-wrap:wrap}
   body.page-pf .pf-run{flex-basis:calc(100% - 80px)}
   body.page-pf .pf-src{width:100%;justify-content:center}
+  body.page-pf .pf-meta{grid-template-columns:1fr}
 }
