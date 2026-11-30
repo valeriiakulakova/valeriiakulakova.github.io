@@ -1365,24 +1365,17 @@ body.page-case .learn h3,body.page-case .ba3-txt h3,body.page-case .chain h3,bod
 body.page-case .facts dd,body.page-case .desk-t,body.page-case .ai-skill,body.page-case .chain .ch-ns .ch-foot{font-size:var(--text-lead-sans)}
 body.page-case .chain .ch-foot .label,body.page-case .sketch-pair .label{font-size:var(--text-label)}
 
-/* ---------- Project 02 · Portfolio website: dark like the home page, layout after a project-page reference ---------- */
-html:has(> body.page-pf){background:var(--surface-dark)}
+/* ---------- Project 02 · Portfolio website: light reading surface like the cases (Valeriia's decision, Nov 30, 2026), video stage stays dark ---------- */
 body.page-pf{
-  --color-bg:#25252b;
-  --color-text:#eceae6;
-  --color-muted:#a9abb1;            /* approx. 6.7:1 on #25252b */
-  --color-line:rgba(236,234,230,.22);
-  --color-focus:#7cc4f5;
   --pf-stage-bg:#1a1b1d;
   --pf-bg-blur:18px;                /* blurred still behind the frame */
   --pf-bg-dim:.5;
   --pf-frame-line:rgba(236,234,230,.16);
-  --pf-box:rgba(236,234,230,.04);   /* stack boxes, barely lifted from the page */
+  --pf-box:rgba(255,255,255,.18);   /* stack boxes, slightly lighter than the page */
+  --pf-on-dark:#eceae6;
   --pf-btn-glass:rgba(14,15,18,.6);
   --pf-wide:1180px;
-  background:var(--color-bg);color:var(--color-text);color-scheme:dark;
 }
-body.page-pf::after{opacity:.07;mix-blend-mode:screen}
 body.page-pf main{position:relative;z-index:2;max-width:var(--pf-wide);margin:0 auto;padding:clamp(88px,12vh,120px) var(--gutter) var(--space-5)}
 /* Labels: uppercase mono with wide tracking, like a spec sheet */
 body.page-pf .pf-row,body.page-pf .pf-table,body.page-pf .pf-src,body.page-pf .pf-h2,body.page-pf .pf-group h3,body.page-pf .pf-tags{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em}
@@ -1400,16 +1393,16 @@ body.page-pf .pf-table{flex:0 1 640px;font-size:var(--text-label)}
 body.page-pf .pf-table div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--color-line)}
 body.page-pf .pf-table dt{color:var(--color-muted)}
 body.page-pf .pf-table dd{text-align:right}
-body.page-pf .pf-src{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;font-size:.95rem;color:var(--color-text);text-decoration:none;border:1px solid var(--color-line);background:var(--pf-stage-bg)}
+body.page-pf .pf-src{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;font-size:.95rem;color:var(--pf-on-dark);text-decoration:none;border:1px solid var(--pf-stage-bg);background:var(--pf-stage-bg)}
 body.page-pf .pf-src svg{width:18px;height:18px;fill:currentColor}
-body.page-pf .pf-src:hover{border-color:var(--color-text)}
+body.page-pf .pf-src:hover{text-decoration:underline;text-underline-offset:5px}
 /* Video stage */
 body.page-pf .pf-stage{position:relative;margin-top:var(--space-5);aspect-ratio:16/9;overflow:hidden;background:var(--pf-stage-bg);display:grid;place-items:center;isolation:isolate;border:1px solid var(--color-line)}
 body.page-pf .pf-bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(var(--pf-bg-blur)) grayscale(1);opacity:var(--pf-bg-dim);z-index:-1}
 body.page-pf .pf-frame{position:relative;width:78%;margin:0;border:1px solid var(--pf-frame-line);border-radius:var(--radius-s);overflow:hidden;box-shadow:var(--shadow-dark)}
 body.page-pf .pf-frame video{display:block;width:100%;height:auto;aspect-ratio:1920/1076;background:var(--pf-stage-bg)}
-body.page-pf .pf-play{position:absolute;right:10px;bottom:10px;min-height:36px;padding:0 12px;font-family:var(--font-mono);font-size:var(--text-label);color:var(--color-text);background:var(--pf-btn-glass);border:1px solid var(--pf-frame-line);border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
-body.page-pf .pf-play:hover{border-color:var(--color-text)}
+body.page-pf .pf-play{position:absolute;right:10px;bottom:10px;min-height:36px;padding:0 12px;font-family:var(--font-mono);font-size:var(--text-label);color:var(--pf-on-dark);background:var(--pf-btn-glass);border:1px solid var(--pf-frame-line);border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
+body.page-pf .pf-play:hover{border-color:var(--pf-on-dark)}
 body.page-pf .pf-play:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 /* Tech stack */
 body.page-pf .pf-stack{margin-top:var(--space-6)}
