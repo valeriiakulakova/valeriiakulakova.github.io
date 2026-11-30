@@ -80,6 +80,8 @@ body.page-projects{
   --color-line:rgba(236,234,230,.22);
   --color-focus:#7cc4f5;
   --pj-dim:.42;                     /* nicht aktives Projekt */
+  --pj-blur:6px;                    /* blur for projects outside the centre */
+  --color-portrait:#d9d8d5;         /* pixel portrait on the portfolio card, same as the home page */
   --pj-pill-line:rgba(236,234,230,.45);
   --pj-badge:#0e0f12;
   --pj-veil:rgba(14,15,18,.38);
@@ -376,12 +378,16 @@ body.page-projects .pj-arrow:hover{color:var(--color-text)}
 body.page-projects .pj-arrow:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 body.page-projects .pj-idx{font-size:1.05rem;color:var(--color-muted)}
 body.page-projects .pj-cur{color:var(--color-text)}
-body.page-projects .pj-row{list-style:none;padding:0;display:flex;justify-content:center;gap:clamp(16px,2.4vw,36px)}
-body.page-projects .pj-item{width:var(--pj-card-w);opacity:var(--pj-dim);transition:opacity .4s var(--ease)}
-body.page-projects .pj-item.is-active{opacity:1}
+/* Sideways scrolling row: the active project snaps to the centre, the others are dimmed and blurred */
+body.page-projects{overflow-x:clip}
+body.page-projects .pj-row{list-style:none;width:100vw;padding:6px calc(50vw - var(--pj-card-w) / 2) 10px;display:flex;gap:clamp(16px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+body.page-projects .pj-row::-webkit-scrollbar{display:none}
+body.page-projects .pj-item{flex:none;width:var(--pj-card-w);scroll-snap-align:center;opacity:var(--pj-dim);filter:blur(var(--pj-blur));transition:opacity .4s var(--ease),filter .4s var(--ease)}
+body.page-projects .pj-item.is-active{opacity:1;filter:none}
 body.page-projects .pj-card{display:flex;flex-direction:column;gap:14px;color:var(--color-text);text-decoration:none;outline:none}
 body.page-projects .pj-media{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius-s);overflow:hidden;isolation:isolate;background:#1a1b1d}
-body.page-projects .pj-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s var(--ease),transform .5s var(--ease)}
+body.page-projects .pj-media img,body.page-projects .pj-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s var(--ease),transform .5s var(--ease)}
+body.page-projects .pj-tech{font-size:.78rem;letter-spacing:.06em;color:var(--pj-step-muted)}
 body.page-projects .pj-reveal:focus-visible .pj-media{outline:2px solid var(--color-focus);outline-offset:4px}
 body.page-projects .pj-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 body.page-projects .pj-name{font-size:clamp(1.3rem,1.8vw,1.75rem);font-weight:500;letter-spacing:-.01em}
@@ -402,20 +408,18 @@ body.page-projects .pj-step.done i{background:var(--pj-on-image)}
 body.page-projects .pj-step.now{color:var(--pj-on-image)}
 body.page-projects .pj-step.now i{background:var(--color-accent);border-color:var(--color-accent)}
 body.page-projects .pj-veil{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--pj-veil);color:var(--pj-on-image);font-family:var(--font-mono);font-size:.95rem;letter-spacing:.08em;opacity:0;transition:opacity .3s var(--ease)}
-body.page-projects .pj-reveal:hover img,body.page-projects .pj-reveal:focus-visible img,body.page-projects .pj-reveal.soon-on img{filter:blur(12px) saturate(.85);transform:scale(1.06)}
+body.page-projects .pj-reveal:hover img,body.page-projects .pj-reveal:focus-visible img,body.page-projects .pj-reveal.soon-on img,body.page-projects .pj-reveal:hover .pj-canvas,body.page-projects .pj-reveal:focus-visible .pj-canvas,body.page-projects .pj-reveal.soon-on .pj-canvas{filter:blur(12px) saturate(.85);transform:scale(1.06)}
 body.page-projects .pj-reveal:hover .pj-veil,body.page-projects .pj-reveal:focus-visible .pj-veil,body.page-projects .pj-reveal.soon-on .pj-veil{opacity:1}
 @keyframes pj-blink{0%{opacity:1}50%{opacity:.3}}
 @media (prefers-reduced-motion:no-preference){body.page-projects .pj-reveal:hover .pj-step.now i,body.page-projects .pj-reveal.soon-on .pj-step.now i{animation:pj-blink 1s steps(2) infinite}}
 body.page-projects .legal a{color:var(--color-muted)}
 body.page-projects .legal a:hover{color:var(--color-text)}
 @media (prefers-reduced-motion:reduce){
-  body.page-projects .pj-item,body.page-projects .pj-media img,body.page-projects .pj-veil,body.page-projects .pj-line i{transition:none}
+  body.page-projects .pj-item,body.page-projects .pj-media img,body.page-projects .pj-canvas,body.page-projects .pj-veil,body.page-projects .pj-line i{transition:none}
     }
-/* Ohne Maus gibt es kein Dimmen: beide Projekte sind gleich hell */
-@media (hover:none){body.page-projects .pj-item{opacity:1}}
 @media (max-width:760px){
-  body.page-projects .pj-row{flex-direction:column;align-items:stretch;width:100%}
-  body.page-projects .pj-item{width:100%;opacity:1}
+  body.page-projects .pj-row{flex-direction:column;align-items:stretch;width:100%;padding:0;overflow:visible;scroll-snap-type:none}
+  body.page-projects .pj-item{width:100%;opacity:1;filter:none}
   body.page-projects .pj-ctrl,body.page-projects .pj-line{display:none}
   body.page-projects header{background:var(--color-bg)}
 }

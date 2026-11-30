@@ -5,8 +5,8 @@
 <meta name="tdm-reservation" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects · Valeriia Kulakova</title>
-<meta name="description" content="Projects by Valeriia Kulakova, product builder based in Munich: ReSway as a case study, sync. in progress.">
-<link rel="stylesheet" href="style.css?v=5b609259">
+<meta name="description" content="Projects by Valeriia Kulakova, product builder based in Munich: ReSway as a case study, this website, and sync., in progress.">
+<link rel="stylesheet" href="style.css?v=33ff056a">
 <script src="nav.js?v=debee6c0"></script>
 <script src="cursor.js?v=5340a399"></script>
 </head>
@@ -20,15 +20,15 @@
 <main id="inhalt">
   <h1 class="sr">Projects</h1>
 
-  <!-- Steuerung wie eine Jahreswahl: Pfeile wechseln das aktive Projekt -->
+  <!-- Controls like a year picker: arrows switch the active project -->
   <div class="pj-ctrl" role="group" aria-label="Choose a project">
     <button class="pj-arrow" type="button" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1L2 8l7 7"/></svg></button>
-    <p class="pj-idx" aria-live="polite"><span class="pj-cur">01</span><span class="pj-sep"> / </span><span class="pj-all">02</span></p>
+    <p class="pj-idx" aria-live="polite"><span class="pj-cur">01</span><span class="pj-sep"> / </span><span class="pj-all">03</span></p>
     <button class="pj-arrow" type="button" data-dir="1" aria-label="Next project"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
   </div>
 
   <ul class="pj-row">
-    <!-- Nur Bilder, kein Text darunter. Beim Darüberfahren oder Antippen wird das Bild unscharf und zeigt Name und Stand -->
+    <!-- Images only, no text below. On hover or tap the image blurs and shows name and status -->
     <li class="pj-item is-active">
       <a class="pj-card pj-reveal" href="case-resway-en.html" aria-describedby="pjResStand">
         <span class="pj-media">
@@ -46,6 +46,26 @@
           </span>
         </span>
       </a>
+    </li>
+    <li class="pj-item">
+      <article class="pj-card pj-reveal pj-soon" tabindex="0" aria-labelledby="pjPf" aria-describedby="pjPfStand">
+        <span class="pj-media pj-live">
+          <!-- Live preview instead of a cover image: the home page pixel portrait turns into "DESIGN + CODE + AI" and back, drawn with the same pixel font -->
+          <canvas class="pj-canvas" role="img" aria-label="Valeriia’s pixel portrait turning into “DESIGN + CODE + AI” and back again. The effect from the home page."></canvas>
+          <span class="pj-veil" id="pjPfStand">
+            <span class="pj-veil-n" id="pjPf">Portfolio</span>
+            <span class="pj-veil-t">( case coming soon )</span>
+            <span class="pj-tech">html · css · javascript · web audio</span>
+            <span class="pj-steps">
+              <span class="pj-step done"><i aria-hidden="true"></i>design</span>
+              <span class="pj-step done"><i aria-hidden="true"></i>code</span>
+              <span class="pj-step done"><i aria-hidden="true"></i>live</span>
+              <span class="pj-step"><i aria-hidden="true"></i>case</span>
+            </span>
+            <span class="sr">This website. Designed and coded by me, no framework. Status: live, case study coming soon.</span>
+          </span>
+        </span>
+      </article>
     </li>
     <li class="pj-item">
       <article class="pj-card pj-reveal pj-soon" tabindex="0" aria-labelledby="pjSync" aria-describedby="pjSoon">
@@ -77,24 +97,106 @@
 <script>
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stacked=matchMedia('(max-width:760px)');
+  const row=document.querySelector('.page-projects .pj-row');
   const items=[...document.querySelectorAll('.page-projects .pj-item')];
   const cur=document.querySelector('.page-projects .pj-cur'), line=document.querySelector('.page-projects .pj-line i');
   let active=0;
-  /* Aktives Projekt: hell und voll, das andere leicht gedimmt; die Linie unten zeigt, wo man ist */
+  /* Active project: centred, sharp and bright; the others dimmed and blurred. The line below shows the position */
   function setActive(i, scroll){
-    active=(i+items.length)%items.length;
+    active=Math.max(0,Math.min(items.length-1,i));
     items.forEach((el,k)=>el.classList.toggle('is-active',k===active));
     cur.textContent=String(active+1).padStart(2,'0');
     line.style.transform=`translateX(${active*100}%)`; line.style.width=`${100/items.length}%`;
-    if(scroll) items[active].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'center'});
+    if(scroll&&!stacked.matches){
+      const it=items[active];
+      row.scrollTo({left:it.offsetLeft+it.offsetWidth/2-row.clientWidth/2,behavior:reduce?'auto':'smooth'});
+    }
+    live.update();
   }
+  // Scrolling the row makes the centred project active
+  let st=0;
+  row.addEventListener('scroll',()=>{ if(stacked.matches) return; cancelAnimationFrame(st); st=requestAnimationFrame(()=>{
+    const c=row.scrollLeft+row.clientWidth/2; let best=0,bd=1e9;
+    items.forEach((it,k)=>{const d=Math.abs(it.offsetLeft+it.offsetWidth/2-c); if(d<bd){bd=d;best=k;}});
+    if(best!==active) setActive(best);
+  });},{passive:true});
+  // Vertical mouse wheel scrolls the row sideways (the page itself does not scroll on desktop)
+  row.addEventListener('wheel',e=>{
+    if(stacked.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+    e.preventDefault(); row.scrollLeft+=e.deltaY;
+  },{passive:false});
   document.querySelectorAll('.page-projects .pj-arrow').forEach(b=>b.addEventListener('click',()=>setActive(active+Number(b.dataset.dir),true)));
-  items.forEach((el,k)=>{ el.addEventListener('pointerenter',()=>setActive(k)); el.addEventListener('focusin',()=>setActive(k)); });
+  // Clicking a project at the edge first brings it to the centre; a second click opens it
+  items.forEach((el,k)=>{
+    el.addEventListener('click',e=>{ if(stacked.matches||k===active) return; e.preventDefault(); e.stopPropagation(); setActive(k,true); },true);
+    el.addEventListener('focusin',()=>{ if(k!==active) setActive(k,true); });
+  });
   addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') setActive(active+1,true); if(e.key==='ArrowLeft') setActive(active-1,true); });
-  setActive(0);
 
-  // Ohne Maus: Karte ohne Link per Antippen aufdecken
-  document.querySelectorAll('.page-projects .pj-soon').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('soon-on')));
+  // Cards without a link: tap to reveal name and status
+  document.querySelectorAll('.page-projects .pj-soon').forEach(c=>c.addEventListener('click',()=>{ if(stacked.matches||c.closest('.pj-item').classList.contains('is-active')) c.classList.toggle('soon-on'); }));
+
+  /* Portfolio card: the home page pixel portrait (data read from index.html so it exists only once),
+     looping portrait → "DESIGN + CODE + AI" → portrait. Runs only while the card is visible and in focus */
+  const live=(function(){
+    const cv=document.querySelector('.page-projects .pj-canvas');
+    if(!cv) return {update(){}};
+    const item=cv.closest('.pj-item'), ctx=cv.getContext('2d');
+    const ink=getComputedStyle(document.body).getPropertyValue('--color-portrait').trim()||'#d9d8d5';
+    const GW=80, CROP=100, FADE=16, CYCLE=7.2;
+    let P=null, W=0, H=0, inView=false, raf=0, t0=0, shown=-1;
+    const clamp=t=>t<0?0:t>1?1:t, ease=t=>1-Math.pow(1-clamp(t),3);
+    const easeIO=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+    function layout(){
+      const dpr=Math.min(devicePixelRatio||1,2);
+      W=cv.clientWidth; H=cv.clientHeight; if(!W||!H||!P) return;
+      cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const cell=Math.min(H*0.9/CROP,W*0.98/GW), ox=(W-GW*cell)/2, oy=H-CROP*cell;
+      const L=['DESIGN','+ CODE','+ AI'].map(t=>PixelFont.cellsFor(t));
+      const wMax=Math.max(...L.map(l=>l.width)), rows=3*7+2*3;
+      const cs=Math.min(W*0.78/wMax,H*0.5/rows), sub=cs/3;
+      const x0=(W-wMax*cs)/2, y0=(H-rows*cs)/2, tg=[];
+      L.forEach((l,li)=>{const lx=x0+(wMax-l.width)*cs/2, ly=y0+li*10*cs;
+        l.cells.forEach(([cx,cy])=>{for(let a=0;a<3;a++)for(let b=0;b<3;b++)tg.push([lx+cx*cs+a*sub,ly+cy*cs+b*sub]);});});
+      P.forEach((q,k)=>{const t=tg[Math.floor(k*tg.length/P.length)];
+        q.hx=ox+q.gx*cell; q.hy=oy+q.gy*cell; q.hs=cell*0.76*(0.28+0.72*q.g/8); q.tx=t[0]; q.ty=t[1]; q.ts=sub*0.82;});
+      shown=-1; draw(0);
+    }
+    function draw(m){
+      if(m===shown) return; shown=m;
+      ctx.clearRect(0,0,W,H); ctx.fillStyle=ink;
+      for(const q of P){
+        const mi=ease(m*1.35-q.delay*0.35);
+        ctx.globalAlpha=q.base+(1-q.base)*mi;
+        const s=q.hs+(q.ts-q.hs)*mi;
+        ctx.fillRect(q.hx+(q.tx-q.hx)*mi,q.hy+(q.ty-q.hy)*mi,s,s);
+      }
+      ctx.globalAlpha=1;
+    }
+    // 0–1.6 s portrait · 1.6–3.2 s morph to text · 3.2–5 s text · 5–6.6 s morph back · short pause
+    function phase(t){t%=CYCLE; return t<1.6?0:t<3.2?easeIO((t-1.6)/1.6):t<5?1:t<6.6?1-easeIO((t-5)/1.6):0;}
+    function tick(now){ if(!t0) t0=now; draw(phase((now-t0)/1000)); raf=requestAnimationFrame(tick); }
+    function update(){
+      const run=P&&inView&&!reduce&&(item.classList.contains('is-active')||stacked.matches);
+      if(run&&!raf){ t0=0; raf=requestAnimationFrame(tick); }
+      if(!run&&raf){ cancelAnimationFrame(raf); raf=0; if(P) draw(0); }
+    }
+    new IntersectionObserver(([e])=>{inView=e.isIntersecting; update();}).observe(cv);
+    new ResizeObserver(()=>layout()).observe(cv);
+    (function wait(){ if(!window.PixelFont) return requestAnimationFrame(wait);
+      fetch('index.html').then(r=>r.text()).then(html=>{
+        const m=html.match(/atob\("([^"]+)"\)/); if(!m) return;
+        const raw=atob(m[1]); P=[];
+        for(let y=0;y<CROP;y++)for(let x=0;x<GW;x++){const v=raw.charCodeAt(y*GW+x); if(!v) continue;
+          P.push({gx:x,gy:y,g:Math.round(v/255*8),base:y>CROP-FADE?(CROP-y)/FADE:1,delay:Math.random()});}
+        layout(); update();
+      }).catch(()=>{});
+    })();
+    return {update};
+  })();
+
+  setActive(0);
 })();
 </script>
 </body>
