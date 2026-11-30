@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontakt · Valeriia Kulakova</title>
 <meta name="description" content="Kontakt zu Valeriia Kulakova, product builder aus München: E-Mail, LinkedIn, Lebenslauf und Case ReSway.">
-<link rel="stylesheet" href="style.css?v=33ff056a">
-<script src="nav.js?v=debee6c0"></script>
-<script src="cursor.js?v=5340a399"></script>
+<link rel="stylesheet" href="style.css?v=b876b286">
+<script src="nav.js?v=b4880cdd"></script>
+<script src="cursor.js?v=ee5aef79"></script>
 </head>
 <body class="page-about page-contact" data-music="media/sounds/contact.mp3">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -18,7 +18,7 @@
 </header>
 
 <main id="inhalt" class="map">
-  <!-- Linien von „HIRE ME“ zu den Kontaktwegen, werden per Skript gezeichnet -->
+  <!-- Lines from "HIRE ME" to the contact options, drawn by script -->
   <svg class="map-lines" aria-hidden="true"><g class="ml-paths"></g><circle class="ml-dot" r="5" cx="-20" cy="-20"/></svg>
 
   <div class="hub">
@@ -68,10 +68,10 @@
   <p class="map-legal"><a href="impressum.html">( impressum )</a><a href="datenschutz.html">( datenschutz )</a></p>
 </main>
 
-<script src="pixel.js?v=43813e9c"></script>
-<script src="sound.js?v=e8028848"></script>
+<script src="pixel.js?v=55c267be"></script>
+<script src="sound.js?v=02389896"></script>
 <script>
-/* E-Mail kopieren: Rückmeldung über Text am Knopf und eine Statuszeile (zwei Merkmale, nicht nur Farbe) */
+/* Copy email: feedback via the button text and a status line (two cues, not just color) */
 (function(){
   const btn=document.querySelector('.node-copy'), txt=btn&&btn.querySelector('.copy-txt'), msg=document.querySelector('.map-msg');
   if(!btn) return;
@@ -87,11 +87,11 @@
   });
 })();
 
-/* Kontakt-Karte
-   1. Punkte fliegen zusammen und bilden „HIRE ME“ in der eigenen Pixel-Schrift
-   2. Danach wachsen Linien von dort zu den vier Kontaktwegen, die Wege erscheinen nacheinander
-   3. Ein oranger Punkt läuft die Linien entlang; beim Überfahren oder Fokussieren eines Wegs läuft er dorthin und bleibt
-   Weniger Bewegung gewünscht: alles steht sofort da, kein laufender Punkt */
+/* Contact card
+   1. Dots fly together and form "HIRE ME" in the custom pixel font
+   2. Then lines grow from there to the four contact options, which appear one after another
+   3. An orange dot runs along the lines; hovering or focusing an option sends it there and it stays
+   Reduced motion: everything shows immediately, no running dot */
 (function(){
   document.documentElement.classList.add('map-js');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,7 +102,7 @@
   const ink=css.getPropertyValue('--color-portrait').trim()||'#2a2c31';
   const NS='http://www.w3.org/2000/svg';
 
-  /* --- 1 · Punkte „HIRE ME“ --- */
+  /* --- 1 · "HIRE ME" dots --- */
   let W=0,H=0,P=[],mx=-9999,my=-9999,assembled=reduce;
   function buildDots(){
     const dpr=Math.min(devicePixelRatio||1,2);
@@ -136,7 +136,7 @@
   cv.addEventListener('pointerleave',()=>{mx=my=-9999;});
   cv.addEventListener('click',()=>{ if(reduce) return; P.forEach(p=>{const a=Math.random()*6.28,s=5+Math.random()*12;p.vx+=Math.cos(a)*s;p.vy+=Math.sin(a)*s;}); if(window.Sound) Sound.pop(); });
 
-  /* --- 2 · Linien --- */
+  /* --- 2 · Lines --- */
   let paths=[], grown=reduce, t0=0;
   function layoutLines(){
     const m=map.getBoundingClientRect(), h=hub.getBoundingClientRect();
@@ -145,11 +145,11 @@
     const stacked=getComputedStyle(map).getPropertyValue('--stacked').trim()==='1';
     g.innerHTML=''; paths=[];
     nodes.forEach((n,i)=>{
-      const r=n.getBoundingClientRect(), a=n.querySelector('.node-main').getBoundingClientRect(), nx=r.left-m.left, ty=new DOMMatrix(getComputedStyle(n).transform).m42, cy=a.top-m.top+a.height/2-ty;   // Versatz vom Einblenden herausrechnen
+      const r=n.getBoundingClientRect(), a=n.querySelector('.node-main').getBoundingClientRect(), nx=r.left-m.left, ty=new DOMMatrix(getComputedStyle(n).transform).m42, cy=a.top-m.top+a.height/2-ty;   // Subtract the offset from the fade-in
       let d, x1, y1;
       if(stacked){
-        // Handy: Linie vom unteren Rand von HIRE ME am linken Rand entlang zu jedem Weg
-        // gemeinsame senkrechte Linie links, von dort ein kurzer Bogen zu jedem Weg
+        // Phone: line from the bottom edge of HIRE ME along the left edge to each option
+        // shared vertical line on the left, from there a short curve to each option
         const sx=hx+hw/2, sy=hy+hh+12, spine=nx-30, top=sy+56; x1=nx-8; y1=cy;
         d=`M${sx},${sy} C${sx},${sy+40} ${spine},${sy+16} ${spine},${top} L${spine},${y1-14} Q${spine},${y1} ${spine+14},${y1} L${x1},${y1}`;
       } else if(n.dataset.side==='l'){
@@ -172,7 +172,7 @@
     if(window.Sound) Sound.chime();
   }
 
-  /* --- 3 · laufender oranger Punkt --- */
+  /* --- 3 · running orange dot --- */
   let target=-1, run={i:0,t:0}, pinned=-1;
   nodes.forEach((n,i)=>{
     const on=()=>{pinned=i; paths.forEach((q,k)=>q.p.classList.toggle('hot',k===i));};
@@ -186,7 +186,7 @@
     drawDots();
     const dt=Math.min(64,t-(last||t)); last=t;
     if(assembled && !grown){
-      // Linien wachsen nacheinander, je 700 ms, versetzt um 220 ms
+      // Lines grow one after another, 700 ms each, staggered by 220 ms
       let done=true;
       paths.forEach((q,i)=>{
         const k=Math.max(0,Math.min(1,(t-t0-i*220)/700)), e=1-Math.pow(1-k,3);
@@ -196,7 +196,7 @@
       if(done){ grown=true; layoutLines(); }
     }
     if(grown && !reduce && paths.length){
-      // Punkt läuft vom „HIRE ME“ zum Weg; gepinnt: bleibt am Ende des gewählten Wegs
+      // Dot runs from "HIRE ME" to the option; pinned: stays at the end of the chosen option
       if(pinned>=0){ if(run.i!==pinned){run.i=pinned; run.t=0;} run.t=Math.min(1,run.t+dt/700); }
       else { run.t+=dt/1600; if(run.t>1.35){run.t=0; run.i=(run.i+1)%paths.length;} }
       const q=paths[run.i], k=Math.min(1,run.t), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
@@ -207,7 +207,7 @@
     if(!reduce) requestAnimationFrame(frame);
   }
 
-  function relayout(){ buildDots(); layoutLines(); drawDots(); }   // sofort neu zeichnen, sonst ist die Fläche bis zum nächsten Bild leer
+  function relayout(){ buildDots(); layoutLines(); drawDots(); }   // redraw right away, otherwise the canvas stays empty until the next frame
   new ResizeObserver(relayout).observe(map);
   relayout();
   if(reduce){ nodes.forEach(n=>n.classList.add('in')); dotEl.style.opacity=0; }

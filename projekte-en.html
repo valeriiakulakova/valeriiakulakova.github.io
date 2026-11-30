@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects · Valeriia Kulakova</title>
 <meta name="description" content="Projects by Valeriia Kulakova, product builder based in Munich: ReSway as a case study, this website, and sync., in progress.">
-<link rel="stylesheet" href="style.css?v=33ff056a">
-<script src="nav.js?v=debee6c0"></script>
-<script src="cursor.js?v=5340a399"></script>
+<link rel="stylesheet" href="style.css?v=b876b286">
+<script src="nav.js?v=b4880cdd"></script>
+<script src="cursor.js?v=ee5aef79"></script>
 </head>
 <body class="page-about page-projects">
 <a class="skip" href="#inhalt">Skip to content</a>
@@ -92,8 +92,8 @@
 
 <footer class="legal pj-legal"><a href="impressum.html">( legal notice )</a><a href="datenschutz.html">( privacy )</a></footer>
 
-<script src="pixel.js?v=43813e9c"></script>
-<script src="sound.js?v=e8028848"></script>
+<script src="pixel.js?v=55c267be"></script>
+<script src="sound.js?v=02389896"></script>
 <script>
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,7 +102,7 @@
   const items=[...document.querySelectorAll('.page-projects .pj-item')];
   const cur=document.querySelector('.page-projects .pj-cur'), line=document.querySelector('.page-projects .pj-line i');
   let active=0;
-  /* Active project: centred, sharp and bright; the others dimmed and blurred. The line below shows the position */
+  /* Active project: centered, sharp and bright; the others dimmed and blurred. The line below shows the position */
   function setActive(i, scroll){
     active=Math.max(0,Math.min(items.length-1,i));
     items.forEach((el,k)=>el.classList.toggle('is-active',k===active));
@@ -114,7 +114,7 @@
     }
     live.update();
   }
-  // Scrolling the row makes the centred project active
+  // Scrolling the row makes the centered project active
   let st=0;
   row.addEventListener('scroll',()=>{ if(stacked.matches) return; cancelAnimationFrame(st); st=requestAnimationFrame(()=>{
     const c=row.scrollLeft+row.clientWidth/2; let best=0,bd=1e9;
@@ -127,7 +127,7 @@
     e.preventDefault(); row.scrollLeft+=e.deltaY;
   },{passive:false});
   document.querySelectorAll('.page-projects .pj-arrow').forEach(b=>b.addEventListener('click',()=>setActive(active+Number(b.dataset.dir),true)));
-  // Clicking a project at the edge first brings it to the centre; a second click opens it
+  // Clicking a project at the edge first brings it to the center; a second click opens it
   items.forEach((el,k)=>{
     el.addEventListener('click',e=>{ if(stacked.matches||k===active) return; e.preventDefault(); e.stopPropagation(); setActive(k,true); },true);
     el.addEventListener('focusin',()=>{ if(k!==active) setActive(k,true); });

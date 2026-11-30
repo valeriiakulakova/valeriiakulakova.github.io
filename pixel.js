@@ -1,7 +1,7 @@
-/* Eigene Pixel-Schrift: 5 × 7 Raster pro Buchstabe, als SVG aus Quadraten.
-   Nutzung: <span data-pixel>VALERIIA</span>
-   Der echte Text bleibt für Screenreader und Suchmaschinen erhalten.
-   Ohne JavaScript steht einfach der normale Text da. */
+/* Custom pixel font: 5 × 7 grid per letter, as SVG made of squares.
+   Usage: <span data-pixel>VALERIIA</span>
+   The real text stays available for screen readers and search engines.
+   Without JavaScript the plain text simply shows. */
 (function () {
   const G = {
     A: ['01110','10001','10001','11111','10001','10001','10001'],
@@ -49,7 +49,7 @@
   };
   const NS = 'http://www.w3.org/2000/svg';
 
-  // Liefert die gesetzten Rasterzellen eines Textes und seine Breite in Zellen
+  // Returns the filled grid cells of a text and its width in cells
   function cellsFor(text) {
     const chars = text.toUpperCase().replace(/[–—]/g, '-').split('');
     let x = 0; const cells = [];
@@ -63,13 +63,13 @@
     return { cells, width: x };
   }
 
-  // opt.dots = n: jede Zelle als n × n kleine Punkte mit Lücken (Look wie „DESIGN + CODE + AI“ auf der Startseite)
+  // opt.dots = n: each cell as n × n small dots with gaps (look like "DESIGN + CODE + AI" on the home page)
   function svgFor(text, opt) {
     const { cells: rects, width: x } = cellsFor(text);
     const n = opt && opt.dots ? opt.dots : 0;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + x + ' 7');
-    // Eigene Größe angeben: sonst setzt Safari für die Grafik 300 px Breite ein und verschiebt das Layout
+    // Set an explicit size: otherwise Safari gives the graphic a 300 px width and shifts the layout
     svg.setAttribute('width', x); svg.setAttribute('height', 7);
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
@@ -79,7 +79,7 @@
     const path = document.createElementNS(NS, 'path');
     let d;
     if (n) {
-      const sub = 1 / n, dot = +(sub * 0.74).toFixed(3);   // Punkt füllt ¾ seines Feldes, der Rest ist Lücke
+      const sub = 1 / n, dot = +(sub * 0.74).toFixed(3);   // Dot fills ¾ of its cell, the rest is gap
       d = rects.map(([a, b]) => {
         let s = '';
         for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += 'M' + (a + i * sub).toFixed(3) + ' ' + (b + j * sub).toFixed(3) + 'h' + dot + 'v' + dot + 'h-' + dot + 'z';

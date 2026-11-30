@@ -1,8 +1,8 @@
-/* Eigener Mauszeiger: feiner Ring, der dem Zeiger leicht nachläuft, und ein oranger Punkt genau am Zeiger.
-   Über Links, Knöpfen und antippbaren Flächen wird der Ring größer.
-   Nur mit Maus oder Trackpad (pointer: fine). Auf Touch-Geräten bleibt alles wie gewohnt.
-   Bei „weniger Bewegung“ folgt der Ring ohne Nachlaufen. In Textfeldern bleibt der normale Text-Cursor.
-   Bleibt beim Seitenwechsel ohne Neuladen (nav.js) erhalten. */
+/* Custom cursor: a thin ring that trails the pointer slightly, and an orange dot exactly at the pointer.
+   Over links, buttons and tappable areas the ring grows.
+   Mouse or trackpad only (pointer: fine). On touch devices everything stays as usual.
+   With reduced motion the ring follows without trailing. In text fields the normal text cursor stays.
+   Survives page changes without reload (nav.js). */
 (function () {
   if (window.Cursor) return;
   const fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
@@ -39,7 +39,7 @@
       const k = reduce ? 1 : 0.22;
       rx += (x - rx) * k; ry += (y - ry) * k;
       if (ring) { ring.style.transform = `translate(${rx}px,${ry}px)`; dot.style.transform = `translate(${x}px,${y}px)`; }
-      // Offenes Fenster (Video, Showreel) liegt immer über allem, auch über diesem Zeiger: dann normaler Mauszeiger
+      // An open window (video, showreel) always sits above everything, including this cursor: then use the normal cursor
       document.documentElement.classList.toggle('cursor-native', !!document.querySelector('dialog[open]'));
       raf(loop);
     })();

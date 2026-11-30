@@ -1,10 +1,10 @@
 /* ==========================================================================
    style.css · Portfolio Valeriia Kulakova
-   1  Tokens (ganz oben): gemeinsam, dann je Fläche/Seite
-   2  Basis
-   3  Startseite (dunkel)      body.page-home
-   4  About (hell)             body.page-about
-   5  Case ReSway (hell)       body.page-case
+   1  Tokens (at the top): shared, then per surface/page
+   2  Base
+   3  Home page (dark)         body.page-home
+   4  About (light)            body.page-about
+   5  Case ReSway (light)      body.page-case
    ========================================================================== */
 
 /* ---------- 1 · Tokens ---------- */
@@ -14,27 +14,27 @@
   --gutter:clamp(16px,4vw,56px);
   --ease:cubic-bezier(.2,.8,.2,1);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* Flächen, damit auch <html> die richtige Farbe bekommt */
+  /* Surfaces, so <html> gets the right color too */
   --surface-dark:#25252b;
-  --color-cursor:#ffffff;          /* Ring mit Differenz-Mischung: hell auf dunkel, dunkel auf hell */
-  --color-accent-dot:#ff5a1f;      /* oranger Punkt (Zeiger, Ton-Balken) */
-  --snd-bg:rgba(14,15,18,.78);     /* Ton-Pille: dunkle Fläche auf allen Seiten */
-  --dock-bg:rgba(14,15,18,.62);    /* Sprach-/Ton-Leiste: etwas durchsichtiger, mit Unschärfe (Kontrast bleibt über 4,5:1) */
-  --snd-on-bg:rgba(255,90,31,.88); /* Ton an: Orange, leicht durchsichtig */
+  --color-cursor:#ffffff;          /* Ring with difference blending: light on dark, dark on light */
+  --color-accent-dot:#ff5a1f;      /* orange dot (pointer, sound bars) */
+  --snd-bg:rgba(14,15,18,.78);     /* Sound pill: dark surface on all pages */
+  --dock-bg:rgba(14,15,18,.62);    /* Language/sound bar: a bit translucent, with blur (contrast stays above 4.5:1) */
+  --snd-on-bg:rgba(255,90,31,.88); /* Sound on: orange, slightly translucent */
   --snd-text:#eceae6;
-  --snd-inner:rgba(255,255,255,.09);  /* Ton-Pille innerhalb der Sprach-/Ton-Leiste */
-  --snd-on-text:#0e0f12;           /* dunkle Schrift auf oranger Ton-Pille (Kontrast ca. 6:1) */
+  --snd-inner:rgba(255,255,255,.09);  /* Sound pill inside the language/sound bar */
+  --snd-on-text:#0e0f12;           /* dark text on the orange sound pill (contrast approx. 6:1) */
   --surface-light:#c9cacd;
-  /* Akzente: Ordner-Hellblau und Orange */
+  /* Accents: folder light blue and orange */
   --color-accent:#ff5a1f;
   --color-accent-blue:#4f9fe6;
-  /* Schriftgrößen */
+  /* Font sizes */
   --text-label:.85rem;
   --text-body:clamp(1rem,.35vw + .9rem,1.15rem);
   --text-lead:clamp(1.3rem,1.2vw + .9rem,1.9rem);
   --text-big:clamp(1.9rem,3.6vw,3.9rem);
   --text-h3:clamp(1.25rem,1.2vw + .8rem,1.6rem);
-  /* Abstände */
+  /* Spacing */
   --space-1:8px; --space-2:16px; --space-3:24px; --space-4:40px; --space-5:64px; --space-6:clamp(80px,14vh,160px);
   --radius-s:6px; --radius-m:14px; --radius-l:22px;
 }
@@ -73,56 +73,56 @@ body.page-about{
   color-scheme:light;
 }
 body.page-projects{
-  /* Projektseite ist dunkel in derselben Farbe wie die Startseite (Valeriias Entscheidung, 14.11.2026): dunkel = zeigen, hell = lesen */
+  /* Projects page is dark in the same color as the home page (Valeriia's decision, Nov 14, 2026): dark = show, light = read */
   --color-bg:#25252b;
   --color-text:#eceae6;
-  --color-muted:#a9abb1;            /* auf #25252b ca. 6,7:1 */
+  --color-muted:#a9abb1;            /* approx. 6.7:1 on #25252b */
   --color-line:rgba(236,234,230,.22);
   --color-focus:#7cc4f5;
-  --pj-dim:.42;                     /* nicht aktives Projekt */
-  --pj-blur:6px;                    /* blur for projects outside the centre */
+  --pj-dim:.42;                     /* inactive project */
+  --pj-blur:6px;                    /* blur for projects outside the center */
   --color-portrait:#d9d8d5;         /* pixel portrait on the portfolio card, same as the home page */
   --pj-pill-line:rgba(236,234,230,.45);
   --pj-badge:#0e0f12;
   --pj-veil:rgba(14,15,18,.38);
   --pj-on-image:#ffffff;
-  --pj-step-muted:rgba(255,255,255,.78);   /* offene Schritte auf dem unscharfen Bild */
-  --pj-card-w:min(520px,40vw,calc((100svh - 290px) * .8));   /* beide Bilder ganz auf einem Bildschirm */
+  --pj-step-muted:rgba(255,255,255,.78);   /* open steps on the blurred image */
+  --pj-card-w:min(520px,40vw,calc((100svh - 290px) * .8));   /* both images fully on one screen */
   color-scheme:dark;
 }
 body.page-case{
-  /* Der Case nutzt das Designsystem von ReSway (Figma · Designsystem) */
+  /* The case uses the ReSway design system (Figma · Designsystem) */
   --rs-ink:#303030;
   --rs-paper:#efefef;
   --rs-white:#ffffff;
-  --rs-page:#c9cacd;                /* Seitengrau wie About */
-  --rs-muted:#3d4047;               /* wie About, 6,9:1 auf Seitengrau */
+  --rs-page:#c9cacd;                /* Page gray like About */
+  --rs-muted:#3d4047;               /* like About, 6.9:1 on page gray */
   --rs-line:rgba(14,15,18,.28);
   --rs-lime:#edff8c;
   --rs-sage:#cfe1ca;
   --rs-surface:#f7f7f7;
-  --rs-warm-1:#3a3428;   /* warmer, dunkler Grund für Bühnen und Video */
+  --rs-warm-1:#3a3428;   /* warm, dark base for stages and video */
   --rs-warm-2:#2b2a24;
-  --rs-warm-3:#1d1f1c;   /* Hintergrund der App-Screens, für frei gestellte Komponenten */
-  --shadow-device:0 30px 60px rgba(14,15,18,.24);   /* Stufe 1: Handys, die auf dem Papier liegen */
-  --shadow-float:0 8px 20px rgba(14,15,18,.12);     /* Stufe 2: Dinge, die über der Seite schweben */
-  --shadow-dark:0 30px 60px rgba(0,0,0,.45);        /* Stufe 3: Geräte auf dunkler Fläche */
-  --color-device-screen:#151618;   /* Handy-Ecke: Bildschirm */
-  --color-device-rim:#2a2b2e;      /* Handy-Ecke: Rahmen */
-  --color-island:#000000;          /* Handy-Ecke: Dynamic Island */
+  --rs-warm-3:#1d1f1c;   /* App screen background, for cut-out components */
+  --shadow-device:0 30px 60px rgba(14,15,18,.24);   /* Level 1: phones lying on the paper */
+  --shadow-float:0 8px 20px rgba(14,15,18,.12);     /* Level 2: things floating above the page */
+  --shadow-dark:0 30px 60px rgba(0,0,0,.45);        /* Level 3: devices on a dark surface */
+  --color-device-screen:#151618;   /* Phone corner: screen */
+  --color-device-rim:#2a2b2e;      /* Phone corner: frame */
+  --color-island:#000000;          /* Phone corner: Dynamic Island */
   --rs-peach:#f6dfd5;
   --rs-blue:#d8dfe9;
   --rs-mist:#d8dfe9;
-  --rs-glow:#ff7a45;                /* nur Fläche, Rand, Punkt – nie Textfarbe */
+  --rs-glow:#ff7a45;                /* fill, border, dot only, never text color */
   --rs-r-small:12px; --rs-r-card:24px; --rs-r-large:32px;
   --font-display:var(--font-sans);
   --font-text:var(--font-sans);
   --text-statement:clamp(1.4rem,1.9vw + .5rem,2.5rem);
   --text-title:clamp(1.7rem,2.4vw + .6rem,3.2rem);
   --text-lead-s:clamp(1.05rem,.5vw + .9rem,1.3rem);
-  --text-body-mono:.875rem;          /* Fließtext in Mono, überall im Case gleich */
-  --text-card-h:1.25rem;             /* Überschriften in Karten, Tests, Learnings */
-  --text-lead-sans:1.1rem;           /* kurze Aussagen in Sans unter Beschriftungen */
+  --text-body-mono:.875rem;          /* Body text in mono, the same everywhere in the case */
+  --text-card-h:1.25rem;             /* Headings in cards, tests, learnings */
+  --text-lead-sans:1.1rem;           /* short sans statements below labels */
   --text-quote:clamp(1.4rem,1.6vw + .7rem,2.4rem);
   --text-huge:clamp(2.8rem,6.4vw,6.8rem);
   --text-statement-l:clamp(1.7rem,3.2vw,3.5rem);
@@ -133,18 +133,18 @@ body.page-case{
   --color-focus:#2b5fc7;
   --color-ph-bg:#dcdcdc;
   --color-ph-text:#4a4a4a;
-  --color-stage:#1f2024;            /* dunkle Bühne für Showreel und Markenbild */
+  --color-stage:#1f2024;            /* dark stage for showreel and brand image */
   --color-on-stage:#eceae6;
   --color-on-stage-muted:#a9abb1;
   --color-device:#111214;
-  --pw:26%;                          /* Breite der Ecke mit der Figur */
+  --pw:26%;                          /* Width of the corner with the figure */
   color-scheme:light;
 }
-/* Schriften des Designsystems, lokal aus media/fonts/ (fehlen sie, gilt die Systemschrift) */
+/* Design system fonts, local from media/fonts/ (if missing, the system font applies) */
 @font-face{font-family:"Urbanist";src:local("Urbanist"),url("media/fonts/Urbanist-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Work Sans";src:local("Work Sans"),url("media/fonts/WorkSans-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
 
-/* ---------- 2 · Basis ---------- */
+/* ---------- 2 · Base ---------- */
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html:has(> body.page-home){background:var(--surface-dark)}
 html:has(> body.page-about){background:var(--surface-light)}
@@ -152,7 +152,7 @@ html:has(> body.page-case){background:var(--surface-light)}
 .sr,.px-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ---------- 3 · Startseite ---------- */
+/* ---------- 3 · Home page ---------- */
 body.page-home{background:var(--color-bg)}
 body.page-home{color:var(--color-text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 body.page-home .px{display:block;height:100%;width:auto;overflow:visible}
@@ -236,7 +236,7 @@ body.page-home .badge{font-size:.72rem;padding:.3em .7em}
 body.page-home header nav{gap:4px}
 body.page-home header nav a{font-size:.8rem}
 }
-/* Handy: vier Navigationspunkte wie auf den Innenseiten – kleiner, enger, bei Platzmangel Umbruch statt Überstand */
+/* Phone: four nav items like on the inner pages, smaller, tighter, wrapping instead of overflowing when space runs out */
 @media (max-width:420px){
 body.page-home header nav{gap:0;flex-wrap:wrap;justify-content:flex-end}
 body.page-home header nav a{font-size:.68rem;padding:0 1px}
@@ -356,7 +356,7 @@ body.page-about header nav .sound:focus-visible{outline:2px solid var(--color-fo
 body.page-about .skills-h{margin-top:clamp(48px,8vh,96px)}
 body.page-about .about-intro.skills{margin-bottom:0}
 @media (max-width:760px){body.page-about .about-intro{grid-template-columns:1fr}}
-/* Handy: Navigation mit ruhigem Grund, Labels brechen nicht um; Text ohne graue Schleier, damit die Jahreszahl aus Punkten sichtbar bleibt */
+/* Phone: nav with a calm background, labels don't wrap; text without gray veils so the dotted year stays visible */
 body.page-about header nav{flex-wrap:wrap;justify-content:flex-end}
 body.page-about header nav a,body.page-about header nav .sound{white-space:nowrap}
 @media (max-width:760px){
@@ -366,7 +366,7 @@ body.page-about header nav a,body.page-about header nav .sound{padding:0 1px}
 body.page-about .cv,body.page-about .contact{background:none}
 }
 
-/* ---------- 4a · Projekte: dunkel, zwei große Titelbilder mittig, Steuerung „← 01 / 02 →“, Pillen darunter ---------- */
+/* ---------- 4a · Projects: dark, two large cover images centered, controls "← 01 / 02 →", pills below ---------- */
 html:has(> body.page-projects){background:var(--surface-dark)}
 body.page-projects{background:var(--color-bg)}
 body.page-projects::after{opacity:.07;mix-blend-mode:screen}
@@ -378,7 +378,7 @@ body.page-projects .pj-arrow:hover{color:var(--color-text)}
 body.page-projects .pj-arrow:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 body.page-projects .pj-idx{font-size:1.05rem;color:var(--color-muted)}
 body.page-projects .pj-cur{color:var(--color-text)}
-/* Sideways scrolling row: the active project snaps to the centre, the others are dimmed and blurred */
+/* Sideways scrolling row: the active project snaps to the center, the others are dimmed and blurred */
 body.page-projects{overflow-x:clip}
 body.page-projects .pj-row{list-style:none;width:100vw;padding:6px calc(50vw - var(--pj-card-w) / 2) 10px;display:flex;gap:clamp(16px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 body.page-projects .pj-row::-webkit-scrollbar{display:none}
@@ -396,7 +396,7 @@ body.page-projects .pj-pills span{font-family:var(--font-mono);font-size:.74rem;
 body.page-projects a.pj-card:hover .pj-name{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 body.page-projects .pj-line{position:relative;width:min(1180px,100%);height:1px;background:var(--color-line)}
 body.page-projects .pj-line i{position:absolute;left:0;top:-1px;height:3px;width:50%;background:var(--color-text);transition:transform .45s var(--ease)}
-/* Aufdecken (beide Karten gleich): Bild wird unscharf, in der Mitte Text und Stand in Schritten */
+/* Reveal (same for both cards): image blurs, text and status in steps in the middle */
 body.page-projects .pj-soon{cursor:default}
 body.page-projects .pj-veil-n{font-family:var(--font-sans);font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:500;letter-spacing:-.01em}
 body.page-projects .pj-veil-t{font-size:1rem}
@@ -424,7 +424,7 @@ body.page-projects .legal a:hover{color:var(--color-text)}
   body.page-projects header{background:var(--color-bg)}
 }
 
-/* ---------- 4b · Kontakt: „HIRE ME“ in der Mitte, Linien zu den Kontaktwegen ---------- */
+/* ---------- 4b · Contact: "HIRE ME" in the middle, lines to the contact options ---------- */
 body.page-contact .map{--stacked:0;position:relative;min-height:100svh;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:clamp(56px,9vw,150px);row-gap:clamp(40px,8vh,96px);align-items:center;padding:clamp(96px,14vh,140px) var(--gutter) clamp(88px,12vh,120px)}
 body.page-contact .map-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 body.page-contact .ml-path{fill:none;stroke:var(--color-text);stroke-opacity:.32;stroke-width:1.2;transition:stroke-opacity .2s,stroke-width .2s}
@@ -489,7 +489,7 @@ body.page-case .dock{position:fixed;z-index:40;right:16px;bottom:16px;background
 body.page-case .dock.hide{opacity:0;transform:translateY(20px);pointer-events:none;visibility:hidden}
 body.page-case .dock .mini-lab{padding:0 4px}
 body.page-case .dock:hover .stage,body.page-case .dock:focus-visible .stage{box-shadow:0 0 0 2px var(--rs-ink)}
-/* Handy: Showreel-Karte über der Sprach-/Ton-Leiste, damit sich beide nicht überdecken */
+/* Phone: showreel card above the language/sound bar so they don't overlap */
 @media (max-width:600px){body.page-case .dock{bottom:calc(clamp(12px,2vw,28px) + 60px)}}
 body.page-case .stage{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--rs-r-card);overflow:hidden;background:var(--color-stage);perspective:1600px;container-type:size}
 body.page-case .stage.small{width:220px;border-radius:var(--rs-r-small)}
@@ -537,10 +537,10 @@ body.page-case .stat-lab i{width:8px;height:8px;border-radius:50%;background:var
 body.page-case .stat-num{margin-top:var(--space-3);height:clamp(64px,8vw,116px);line-height:0}
 body.page-case .stat-num .px{color:var(--rs-ink)}
 body.page-case .stat-txt{margin-top:var(--space-2);max-width:36ch}
-/* Problem: Einleitungssatz klein direkt unter der Überschrift statt rechts daneben */
+/* Problem: intro sentence small, directly below the heading instead of beside it */
 body.page-case #problem .sh{grid-template-columns:1fr;gap:0}
 body.page-case #problem .sh-txt{font-size:.85rem;max-width:60ch;padding-top:var(--space-2);color:var(--rs-muted)}
-/* Erfolg messen: Wirkungskette als Zeitstrahl mit Karten, abwechselnd links und rechts, versetzt */
+/* Measuring success: impact chain as a timeline with cards, alternating left and right, offset */
 body.page-case .chain{position:relative;max-width:1000px;margin:var(--space-4) auto 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(48px,8vw,112px);row-gap:12px}
 body.page-case .chain::before{content:"";position:absolute;left:50%;top:28px;bottom:28px;width:1px;background:var(--rs-ink);transform-origin:top}
 body.page-case .chain li{position:relative;align-self:start;background:var(--rs-paper);border-radius:14px;padding:var(--space-2) var(--space-3) var(--space-3)}
@@ -562,7 +562,7 @@ body.page-case .chain .ch-ns .ch-foot{font-family:var(--font-sans);font-weight:5
 .js body.page-case .chain.in::before{transform:scaleY(1)}
 .js body.page-case .chain.in li::after{transform:scale(1)}
 body.page-case .chain li:nth-child(2)::after{transition-delay:.3s}body.page-case .chain li:nth-child(3)::after{transition-delay:.6s}body.page-case .chain li:nth-child(4)::after{transition-delay:.9s}body.page-case .chain li:nth-child(5)::after{transition-delay:1.2s}
-/* Desk Research: zwei Spalten, deren Linien in die Lücke münden */
+/* Desk research: two columns whose lines lead into the gap */
 body.page-case .desk{max-width:1100px;margin:var(--space-5) auto 0}
 body.page-case .desk-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-2)}
 body.page-case .desk-cols > div{border-top:1px solid var(--rs-ink);padding-top:12px}
@@ -595,7 +595,7 @@ body.page-case .chain li:nth-child(n)::after{left:-28px;right:auto}
 }
 @media (max-width:900px){
 }
-/* Umfrage-Zahlen: drei Spalten in einer Reihe, wie Problem / Herausforderung / Strategie */
+/* Survey numbers: three columns in a row, like Problem / Challenge / Strategy */
 body.page-case .ri{max-width:1100px;margin:var(--space-5) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2) var(--space-4)}
 body.page-case .ri-head{grid-column:1/-1;font-family:var(--font-mono);font-size:var(--text-label);color:var(--rs-muted)}
 body.page-case .ri-row{display:flex;flex-direction:column;border-top:1px solid var(--rs-ink);padding-top:12px}
@@ -791,7 +791,7 @@ body.page-case .h3-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:var
 body.page-case .h3-meta div{border-top:1px solid var(--rs-ink);padding-top:8px}
 body.page-case .h3-meta dt{font-family:var(--font-mono);font-size:12px}
 body.page-case .h3-meta dd{margin-top:2px}
-/* Kurzfassung oben im Case: vier Spalten wie die Projektdaten, auf dem Handy untereinander */
+/* Summary at the top of the case: four columns like the project details, stacked on phones */
 body.page-case .sec.tldr{padding-top:var(--space-5);padding-bottom:var(--space-4)}
 body.page-case .tldr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3);margin-top:var(--space-2)}
 body.page-case .tldr-grid div{border-top:1px solid var(--rs-ink);padding-top:var(--space-1)}
@@ -963,7 +963,7 @@ body.page-case .vi-pill-ic{display:grid;place-items:center;width:40px;height:40p
 body.page-case .vi-pill-ic .mk{width:62%;height:auto}
 body.page-case .vi-lead{margin-bottom:clamp(40px,8vw,140px);font-size:clamp(1.6rem,2.3vw,2.4rem);line-height:1.22}
 body.page-case .vi-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* Läufer-Foto im selben weichen Stil wie das Stimmungsbild (.cp-bg) */
+/* Runner photo in the same soft style as the mood image (.cp-bg) */
 body.page-case .vi-photo{transform:scale(1.05);filter:blur(5px) saturate(.85)}
 body.page-case .sec.warm{background:var(--rs-ink);color:var(--rs-paper)}
 body.page-case .sec.warm .sh-txt,body.page-case .sec.warm .feat p{color:var(--color-on-stage-muted)}
@@ -1278,7 +1278,7 @@ body.page-case .h3-kick .snd-hint:hover{text-decoration:underline;text-underline
 body.page-case .h3-kick .snd-hint:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:4px}
 body.page-case .kick-btns{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 
-/* ---------- 6 · Impressum und Datenschutz (dunkel wie die Startseite) ---------- */
+/* ---------- 6 · Imprint and privacy policy (dark like the home page) ---------- */
 html:has(> body.page-legal){background:var(--surface-dark)}
 body.page-legal{--color-bg:#25252b;--color-text:#eceae6;--color-muted:#a9abb1;--color-line:rgba(236,234,230,.2);--color-focus:#8fd0fb;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);line-height:1.55;min-height:100svh;display:flex;flex-direction:column}
 body.page-legal a{color:inherit;text-underline-offset:4px}
@@ -1307,12 +1307,12 @@ body.page-about footer .legal a,body.page-case .site-foot .legal a{display:inlin
 
 body.page-home header nav .sound:hover{text-decoration:none;color:var(--color-text)}
 
-/* Nach einem Seitenwechsel bekommt der Inhalt den Fokus (für Tastatur und Screenreader), ohne sichtbaren Rahmen */
+/* After a page change the content gets focus (for keyboard and screen readers), without a visible outline */
 [data-softfocus]:focus{outline:none}
 
-/* ---------- Sprache + Ton unten links (alle Seiten): eine gemeinsame Pille ----------
-   links „de en“, aktive Sprache hell mit orangem Pixel-Quadrat darunter (zwei Merkmale), andere gedämpft und klickbar;
-   rechts darin eine eigene kleine Pille für den Ton: aus = grau, an = orange Fläche mit dunkler Schrift und tanzenden Balken */
+/* ---------- Language + sound bottom left (all pages): one shared pill ----------
+   left "de en", active language light with an orange pixel square below (two cues), the other muted and clickable;
+   on the right, inside it, a small pill of its own for sound: off = gray, on = orange fill with dark text and dancing bars */
 .dock-l{position:fixed;z-index:60;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--dock-bg);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);color:var(--snd-text);font-family:var(--font-mono);font-size:.8rem}
 .dock-l .lang{display:flex;align-items:center;gap:2px;padding:0 4px 0 6px}
 .dock-l .lang > *{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:40px;padding:0 6px;border-radius:999px;color:inherit;text-decoration:none}
@@ -1330,7 +1330,7 @@ body.page-home header nav .sound:hover{text-decoration:none;color:var(--color-te
 @keyframes snd-eq{0%,100%{height:3px}50%{height:14px}}
 @media (prefers-reduced-motion:reduce){.snd.on .snd-eq i{animation:none;height:10px}}
 
-/* ---------- Eigener Mauszeiger (nur mit Maus) ---------- */
+/* ---------- Custom cursor (mouse only) ---------- */
 html.has-cursor.cursor-on,html.has-cursor.cursor-on *{cursor:none!important}
 html.has-cursor.cursor-on input,html.has-cursor.cursor-on textarea{cursor:text!important}
 .cur-ring,.cur-dot{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
@@ -1343,10 +1343,10 @@ html.has-cursor.cursor-on.cursor-native,html.has-cursor.cursor-on.cursor-native 
 html.has-cursor.cursor-on.cursor-native a,html.has-cursor.cursor-on.cursor-native button{cursor:pointer!important}
 .cursor-native .cur-ring,.cursor-native .cur-dot{opacity:0!important}
 
-/* ---------- Ton-Schalter in der Navigation: Text wie die anderen Punkte, „an“ in voller Textfarbe ---------- */
+/* ---------- Sound toggle in the nav: text like the other items, "an" in full text color ---------- */
 html body header nav .sound[aria-checked="true"],html body .h3-top nav .sound[aria-checked="true"]{color:var(--color-text)}
 
-/* ---------- Animationen ---------- */
+/* ---------- Animations ---------- */
 @keyframes blink{50%{opacity:0}}
 @keyframes turn{from{transform:rotateY(-30deg) rotateX(8deg) rotateZ(3deg) scale(.94)}to{transform:rotateY(16deg) rotateX(4deg) rotateZ(-2deg) scale(1)}}
 @keyframes sw2{0%,32%{opacity:0}33%,100%{opacity:1}}
@@ -1359,7 +1359,7 @@ html body header nav .sound[aria-checked="true"],html body .h3-top nav .sound[ar
 @keyframes am-run{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:-28}}
 @keyframes glare{from{background-position:100% 0}to{background-position:0% 0}}
 
-/* Einheitliche Textgrößen im Case: Mono-Fließtext, Karten-Überschriften, kurze Sans-Aussagen, Beschriftungen */
+/* Consistent text sizes in the case: mono body text, card headings, short sans statements, labels */
 body.page-case .sh-txt,body.page-case #problem .sh-txt,body.page-case .stat-txt,body.page-case .ri .stat-txt,body.page-case .chain p,body.page-case .desk-s,body.page-case .next li > span:last-child,body.page-case .ai-tools ul li,body.page-case .feat p,body.page-case .flowvid p,body.page-case .ba3-txt p,body.page-case .sketch-pair figcaption,body.page-case .concept p:not(.label),body.page-case .pv-txt p:not(.pv-lead),body.page-case .b2-row p,body.page-case .pe-pain li,body.page-case .pe-sub,body.page-case .dec4 .dec-why,body.page-case .learn p,body.page-case .at figcaption,body.page-case .cp-txt span,body.page-case .ba-more p{font-size:var(--text-body-mono);line-height:1.55}
 body.page-case .learn h3,body.page-case .ba3-txt h3,body.page-case .chain h3,body.page-case .next b{font-family:var(--font-sans);font-weight:500;letter-spacing:-.02em;font-size:var(--text-card-h);line-height:1.25}
 body.page-case .facts dd,body.page-case .desk-t,body.page-case .ai-skill,body.page-case .chain .ch-ns .ch-foot{font-size:var(--text-lead-sans)}

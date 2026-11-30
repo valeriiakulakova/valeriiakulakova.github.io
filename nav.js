@@ -1,22 +1,22 @@
-/* Seitenwechsel ohne Neuladen.
-   Warum: Browser geben Ton erst nach einem Klick frei, und nur für die gerade geladene Seite.
-   Lädt man die nächste Seite neu, ist der Ton wieder gesperrt. Hier wird beim Klick auf einen
-   internen Link nur der Inhalt getauscht; der Ton (sound.js) läuft weiter, auch beim Scrollen.
-   Ablauf:
-     - interne Links (*.html) werden abgefangen, die Seite per fetch geholt und eingesetzt
-     - alles, was die alte Seite an Fenster-Listenern, Animationen, Timern und Beobachtern
-       angemeldet hat, wird vorher abgemeldet, damit nichts doppelt läuft
-     - die Skripte der neuen Seite laufen danach ganz normal
-     - Zurück/Vor im Browser funktioniert, die Adresse in der Leiste stimmt
-   Geht etwas schief, wird die Seite einfach normal geladen. Muss als erstes Skript im <head> stehen. */
+/* Page changes without reload.
+   Why: browsers unlock sound only after a click, and only for the page currently loaded.
+   Reloading the next page locks sound again. So on a click on an
+   internal link only the content is swapped; sound (sound.js) keeps playing, even while scrolling.
+   Flow:
+     - internal links (*.html) are intercepted, the page is fetched and inserted
+     - everything the old page registered (window listeners, animations, timers and
+       observers) is unregistered first, so nothing runs twice
+     - the new page's scripts then run as usual
+     - browser back/forward works, the address bar is correct
+   If anything goes wrong, the page simply loads normally. Must be the first script in <head>. */
 (function () {
   if (window.SoftNav) return;
-  let gen = 0;                       // Nummer der aktuell angezeigten Seite
-  const tracked = [];                // [ziel, typ, funktion, optionen, gen]
-  const observers = [];              // [beobachter, gen]
+  let gen = 0;                       // Number of the page currently shown
+  const tracked = [];                // [target, type, function, options, gen]
+  const observers = [];              // [observer, gen]
   const intervals = [];              // [id, gen]
 
-  // Originale aufheben, bevor wir sie umhüllen
+  // Keep the originals before we wrap them
   const raw = {
     winAdd: window.addEventListener.bind(window),
     docAdd: document.addEventListener.bind(document),
@@ -28,10 +28,10 @@
     clearInterval: window.clearInterval.bind(window)
   };
 
-  // Fenster- und Dokument-Listener mitschreiben, damit sie beim Seitenwechsel wieder wegkommen
+  // Record window and document listeners so they're removed on page change
   window.addEventListener = function (type, fn, opt) { tracked.push([window, type, fn, opt, gen]); return raw.winAdd(type, fn, opt); };
   document.addEventListener = function (type, fn, opt) { tracked.push([document, type, fn, opt, gen]); return raw.docAdd(type, fn, opt); };
-  // Animationen und Timer der alten Seite laufen nach dem Wechsel nicht weiter
+  // The old page's animations and timers don't keep running after the change
   window.requestAnimationFrame = function (cb) { const g = gen; return raw.raf(t => { if (g === gen) cb(t); }); };
   window.setTimeout = function (cb, ms, ...a) { const g = gen; return raw.setTimeout(() => { if (g === gen && typeof cb === 'function') cb(...a); }, ms); };
   window.setInterval = function (cb, ms, ...a) { const id = raw.setInterval(cb, ms, ...a); intervals.push([id, gen]); return id; };
@@ -71,7 +71,7 @@
   async function go(url, push) {
     if (busy) return; busy = true;
     try {
-      const res = await fetch(url, { credentials: 'same-origin', cache: 'no-cache' });   // HTML immer beim Server nachfragen: nach einem Update keine alte Seite
+      const res = await fetch(url, { credentials: 'same-origin', cache: 'no-cache' });   // Always ask the server for HTML: no stale page after an update
       if (!res.ok) throw new Error(res.status);
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       if (!doc.body || !doc.querySelector('script[src*="nav.js"]')) throw new Error('keine Soft-Seite');
@@ -81,11 +81,11 @@
       const md = document.querySelector('meta[name="description"]'), nd = doc.querySelector('meta[name="description"]');
       if (md && nd) md.setAttribute('content', nd.getAttribute('content'));
       document.documentElement.className = doc.documentElement.className;
-      document.documentElement.lang = doc.documentElement.lang || 'de';   // Sprache der neuen Seite (de / en) für Vorlesen und Ton-/Sprach-Schalter
+      document.documentElement.lang = doc.documentElement.lang || 'de';   // Language of the new page (de / en) for screen readers and the sound/language toggle
       const headScripts = [...doc.head.querySelectorAll('script')].filter(s => !s.src);
       const body = document.adoptNode(doc.body);
       document.body.replaceWith(body);
-      // Kopf-Skripte der neuen Seite (z. B. die Klasse „js“) zuerst, dann die im Körper
+      // The new page's head scripts (e.g. the "js" class) first, then those in the body
       headScripts.forEach(h => { const s = document.createElement('script'); s.textContent = h.textContent; document.head.appendChild(s); s.remove(); });
       runScripts([...body.querySelectorAll('script')]);
       if (window.Sound && Sound.pageChanged) Sound.pageChanged();
@@ -93,7 +93,7 @@
       const hash = new URL(url, location.href).hash;
       const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
       if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
-      // Fokus auf den Inhalt, damit Tastatur und Screenreader auf der neuen Seite beginnen
+      // Focus the content so keyboard and screen reader start on the new page
       const main = document.getElementById('inhalt') || document.getElementById('case') || document.querySelector('main');
       if (main) { if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1'); main.setAttribute('data-softfocus', ''); main.focus({ preventScroll: true }); }
     } catch (e) {
@@ -108,11 +108,11 @@
     const u = new URL(href, location.href);
     if (u.origin !== location.origin) return false;
     if (!/\.html$/.test(u.pathname) && !u.pathname.endsWith('/')) return false;
-    if (u.pathname === location.pathname && u.hash) return false;   // Sprung innerhalb der Seite
+    if (u.pathname === location.pathname && u.hash) return false;   // Jump within the page
     return u.href;
   }
 
-  // Auf file:// (lokal geöffnet) kann fetch nicht laden: dann bleibt alles beim normalen Seitenwechsel
+  // On file:// (opened locally) fetch can't load: then everything stays a normal page change
   const enabled = location.protocol === 'http:' || location.protocol === 'https:';
   if (enabled) {
     raw.docAdd('click', e => {
@@ -128,10 +128,10 @@
   window.SoftNav = {
     enabled,
     go: url => enabled ? go(new URL(url, location.href).href, true) : (location.href = url),
-    // Timer, die einen Seitenwechsel überdauern (für Ton und Tests)
+    // Timers that outlast a page change (for sound and tests)
     later: (fn, ms) => raw.setTimeout(fn, ms),
     raf: cb => raw.raf(cb),
-    // Für dauerhafte Dinge (Ton), die beim Seitenwechsel bleiben sollen
+    // For permanent things (sound) that should stay across page changes
     on: (t, type, fn, opt) => (t === document ? raw.docAdd : raw.winAdd)(type, fn, opt)
   };
 })();
