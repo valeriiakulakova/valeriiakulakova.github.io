@@ -5,42 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="tdm-reservation" content="1">
 <title>Portfolio website · Valeriia Kulakova</title>
-<meta name="description" content="Valeriia Kulakova’s portfolio website: designed and developed end to end, no framework, with a custom pixel font.">
-<link rel="stylesheet" href="style.css?v=81ef3030">
+<meta name="description" content="Valeriia Kulakova’s portfolio website: vibe coding backed by real coding skills. Precise prompts, reviewed code, and a style of her own built from design references.">
+<link rel="stylesheet" href="style.css?v=f4dcc66d">
 <script src="nav.js?v=b4880cdd"></script>
 <script src="cursor.js?v=ee5aef79"></script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="page-about page-pf">
-<a class="skip" href="#inhalt">Skip to content</a>
+<body class="page-case page-pf">
+<a class="skip" href="#case">Skip to content</a>
 
-<header>
-  <nav aria-label="Main navigation"><a href="index-en.html">( home )</a><a href="projekte-en.html" aria-current="true">( projects )</a><a href="about-en.html">( about )</a><a href="contact-en.html">( contact )</a></nav>
-</header>
+<!-- Hero in the case-study layout: small pixel title, keyword row, one sentence, then the video -->
+<header class="hero3" id="hero">
+  <div class="h3-top">
+    <h1 class="h3-logo pf-logo"><span data-pixel>Portfolio</span></h1>
+    <nav aria-label="Main navigation"><a href="index-en.html">( home )</a><a href="projekte-en.html" aria-current="true">( projects )</a><a href="about-en.html">( about )</a><a href="contact-en.html">( contact )</a></nav>
+  </div>
 
-<main id="inhalt">
-  <!-- Hero: back link and position, big pixel title, facts table, source code button -->
-  <section class="pf-hero" aria-labelledby="pfTitle">
-    <div class="pf-row">
-      <a class="pf-back" href="projekte-en.html"><span aria-hidden="true">←</span> Back</a>
-      <p class="pf-pos">Project · <b>02</b> / 03</p>
-    </div>
-    <h1 class="pf-title" id="pfTitle"><span data-pixel>Portfolio</span></h1>
-    <p class="pf-sub">My own website. Designed and developed end to end.</p>
-    <div class="pf-facts">
-      <dl class="pf-table">
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Status</dt><dd>Live</dd></div>
-        <div><dt>Type</dt><dd>Personal project</dd></div>
-        <div><dt>Languages</dt><dd>HTML · CSS · JavaScript</dd></div>
-      </dl>
-      <a class="pf-src" href="https://github.com/valeriiakulakova/valeriiakulakova.github.io" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-        Source Code
-      </a>
-    </div>
-  </section>
+  <div class="pf-intro">
+    <p class="pf-keys"><span>Prompting</span><i aria-hidden="true"></i><span>AI-assisted development</span><i aria-hidden="true"></i><span>2026</span></p>
+    <p class="pf-sub">Vibe coding, backed by real coding skills. <span class="pf-mute">I write precise prompts, read and review the code, and turn design references into a style of my own.</span></p>
+  </div>
 
-  <!-- Screen recording of the home page in a frame over a blurred still -->
   <div class="pf-stage">
     <img class="pf-bg" src="media/portfolio/startseite-poster.jpg" width="1600" height="896" alt="">
     <figure class="pf-frame">
@@ -52,42 +37,40 @@
     </figure>
   </div>
 
-  <!-- Tech stack: monochrome boxes in groups -->
-  <section class="pf-stack" aria-labelledby="pfStackT">
-    <h2 class="pf-h2" id="pfStackT">Tech-Stack</h2>
-    <div class="pf-groups">
-      <div class="pf-group">
-        <h3>Languages</h3>
-        <ul class="pf-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
-      </div>
-      <div class="pf-group">
-        <h3>In the browser</h3>
-        <ul class="pf-tags"><li>Canvas</li><li>SVG</li><li>Web Audio API</li></ul>
-      </div>
-      <div class="pf-group">
-        <h3>Tools</h3>
-        <ul class="pf-tags"><li>Figma</li><li>Git</li><li>GitHub Pages</li><li>Claude Code</li></ul>
+  <!-- Stack as a slowly running line; pauses on hover, with the video, and under reduced motion -->
+  <div class="pf-bar">
+    <p class="pf-bar-l">Stack</p>
+    <div class="pf-run">
+      <ul class="sr" aria-label="Languages and tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Canvas</li><li>SVG</li><li>Web Audio</li><li>Git</li><li>Figma</li><li>Claude Code</li></ul>
+      <div class="pf-track" aria-hidden="true">
+        <span>HTML · CSS · JavaScript · Python · Canvas · SVG · Web Audio · Git · Figma · Claude Code ·&nbsp;</span>
+        <span>HTML · CSS · JavaScript · Python · Canvas · SVG · Web Audio · Git · Figma · Claude Code ·&nbsp;</span>
       </div>
     </div>
-  </section>
+    <a class="pf-src" href="https://github.com/valeriiakulakova/valeriiakulakova.github.io" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+      Source Code
+    </a>
+  </div>
+</header>
 
-  <section class="pf-rest">
+<main id="case">
+  <section class="sec paper pf-rest">
     <p>[PLACEHOLDER · The rest of the page follows here: the idea, how I work with AI, design system, learnings.]</p>
   </section>
+  <footer class="legal"><a href="impressum.html">( legal notice )</a><a href="datenschutz.html">( privacy )</a></footer>
 </main>
 
-<footer class="legal"><a href="impressum.html">( legal notice )</a><a href="datenschutz.html">( privacy )</a></footer>
-
-<script src="pixel.js?v=55c267be"></script>
 <script src="sound.js?v=02389896"></script>
+<script src="pixel.js?v=55c267be"></script>
 <script>
-/* Hero video: plays muted in a loop; pause button for motion longer than 5 s.
-   With reduced motion it does not autoplay and the button starts it instead. */
+/* Hero video: plays muted in a loop; the pause button also stops the stack line (motion longer than 5 s).
+   With reduced motion nothing autoplays and the button starts the video instead. */
 (function(){
   const v=document.getElementById('pfVid'), b=document.getElementById('pfPlay');
   if(!v||!b) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const label=()=>{ const on=!v.paused; b.textContent=on?'( pause )':'( play )'; b.setAttribute('aria-pressed',String(!on)); };
+  const label=()=>{ const on=!v.paused; b.textContent=on?'( pause )':'( play )'; b.setAttribute('aria-pressed',String(!on)); document.body.classList.toggle('pf-still',!on); };
   b.addEventListener('click',()=>{ if(v.paused) v.play().catch(()=>{}); else v.pause(); });
   v.addEventListener('play',label); v.addEventListener('pause',label);
   if(!reduce) v.play().catch(label);
