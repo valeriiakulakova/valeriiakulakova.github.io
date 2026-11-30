@@ -1384,7 +1384,7 @@ body.page-pf .pf-keys{grid-column:1 / -1}
 body.page-pf .pf-keys{display:flex;align-items:center;gap:16px;font-family:var(--font-mono);font-size:var(--text-label);color:var(--rs-muted)}
 body.page-pf .pf-keys span{white-space:nowrap}
 body.page-pf .pf-keys i{flex:1 1 40px;height:1px;background:var(--rs-line)}
-body.page-pf .pf-sub{font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.25;letter-spacing:-.01em;color:var(--rs-ink);max-width:30ch}
+body.page-pf .pf-sub{font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.35;letter-spacing:-.01em;color:var(--rs-ink);max-width:40ch}   /* same size as the ReSway hero sentence */
 body.page-pf .pf-mute{color:var(--rs-muted)}
 /* Video stage */
 body.page-pf .pf-stage{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--radius-s);overflow:hidden;background:var(--pf-stage-bg);display:grid;place-items:center;isolation:isolate}
