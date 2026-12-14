@@ -937,8 +937,10 @@ body.page-case .pv-icon .corner{position:absolute;left:var(--space-4);right:0;to
 body.page-case .pv-row{grid-template-columns:1fr}
 body.page-case .pv-icon{min-height:360px}
 }
-body.page-case .ov-intro{max-width:1100px;margin:var(--space-5) auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,120px);align-items:center}
-body.page-case .ov-txt{font-family:var(--font-sans);font-weight:500;letter-spacing:-.02em;font-size:var(--text-lead-s);line-height:1.4;max-width:30ch;color:var(--rs-paper)}
+/* Same columns as .feat below: title left, phone centered over the step images */
+body.page-case .ov-intro{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);align-items:start}
+body.page-case .ov-intro .sh{display:block;margin:0}
+body.page-case .ov-intro .flowvid{justify-self:center}
 body.page-case .flowvid{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:clamp(16px,3vw,40px) 0;color:var(--rs-paper)}
 /* The recording has uneven black edges (14 px left, 34 px right, 12 px top): show only the screen area, 782 × 1698 from 16/14 */
 body.page-case .fv-dev{width:min(300px,70vw);aspect-ratio:782/1698;border-radius:14% / 6.45%;overflow:hidden;background:var(--rs-paper);box-shadow:0 0 0 8px var(--color-device),var(--shadow-dark)}
@@ -996,9 +998,8 @@ body.page-case .cp-appcard{gap:10px;padding:10px 14px 10px 10px;border-radius:va
 body.page-case .cp-ic{width:52px;height:52px}
 body.page-case .cp-txt b{font-size:1rem}
 body.page-case .cp-txt span,body.page-case .cp-tagline{font-size:.68rem}
-body.page-case .ov-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
-body.page-case .ov-txt{font-size:.95rem}
-body.page-case .fv-dev{width:100%;max-width:100%;box-shadow:0 0 0 5px var(--color-device),var(--shadow-dark)}
+body.page-case .ov-intro{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+body.page-case .fv-dev{box-shadow:0 0 0 5px var(--color-device),var(--shadow-dark)}
 body.page-case .flowvid h3{font-size:1.15rem}
 body.page-case .flowvid p{font-size:.78rem}
 body.page-case .feat,body.page-case .feat:nth-child(even){gap:12px;align-items:center}
