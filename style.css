@@ -768,8 +768,8 @@ body.page-case .wheel-g{transition:none}
 body.page-case .demo-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:6px;padding:0 20px 0 8px;border:0;border-radius:999px;background:var(--rs-ink);color:var(--rs-white);font:inherit;font-size:.95rem;cursor:pointer}
 body.page-case .demo-btn:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
 body.page-case .demo-dlg{width:auto}
-body.page-case .demo-box{height:min(78svh,900px);aspect-ratio:834/1716;margin:0 auto;border-radius:clamp(28px,4vw,44px);overflow:hidden;background:var(--rs-paper);box-shadow:0 0 0 8px var(--color-device)}
-body.page-case .demo-box video{display:block;width:100%;height:100%;object-fit:cover}
+body.page-case .demo-box{position:relative;height:min(78svh,900px);aspect-ratio:782/1698;margin:0 auto;border-radius:14% / 6.45%;overflow:hidden;background:var(--rs-paper);box-shadow:0 0 0 8px var(--color-device)}
+body.page-case .demo-box video{position:absolute;left:-2.046%;top:-.825%;display:block;width:106.65%;max-width:none;height:101.06%;object-fit:fill}   /* same crop as .fv-dev */
 body.page-case .demo-dlg .reel-cap{max-width:560px;margin-inline:auto}
 body.page-case .ba-more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
 body.page-case .ba-more li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--space-2);border-top:1px solid rgba(239,239,239,.25);padding-top:var(--space-3)}
@@ -940,8 +940,9 @@ body.page-case .pv-icon{min-height:360px}
 body.page-case .ov-intro{max-width:1100px;margin:var(--space-5) auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,120px);align-items:center}
 body.page-case .ov-txt{font-family:var(--font-sans);font-weight:500;letter-spacing:-.02em;font-size:var(--text-lead-s);line-height:1.4;max-width:30ch;color:var(--rs-paper)}
 body.page-case .flowvid{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:clamp(16px,3vw,40px) 0;color:var(--rs-paper)}
-body.page-case .fv-dev{width:min(300px,70vw);aspect-ratio:834/1716;border-radius:clamp(28px,4vw,44px);overflow:hidden;background:var(--rs-paper);box-shadow:0 0 0 8px var(--color-device),var(--shadow-dark)}
-body.page-case .fv-dev video{display:block;width:100%;height:100%;object-fit:cover}
+/* The recording has uneven black edges (14 px left, 34 px right, 12 px top): show only the screen area, 782 × 1698 from 16/14 */
+body.page-case .fv-dev{width:min(300px,70vw);aspect-ratio:782/1698;border-radius:14% / 6.45%;overflow:hidden;background:var(--rs-paper);box-shadow:0 0 0 8px var(--color-device),var(--shadow-dark)}
+body.page-case .fv-dev video{position:absolute;left:-2.046%;top:-.825%;display:block;width:106.65%;max-width:none;height:101.06%;object-fit:fill}
 body.page-case .flowvid .feat-n{color:var(--color-on-stage-muted)}
 body.page-case .flowvid h3{margin-top:8px;font-family:var(--font-sans);font-weight:500;letter-spacing:-.035em;line-height:1.05;font-size:clamp(1.8rem,3vw,2.8rem)}
 body.page-case .flowvid p{margin-top:12px;font-family:var(--font-mono);font-size:.92rem;line-height:1.6;color:var(--color-on-stage-muted);max-width:36ch}
@@ -1201,6 +1202,7 @@ body.page-case .concept h3{font-family:var(--font-sans);font-weight:500;letter-s
 body.page-case .concept p:not(.label){font-family:var(--font-mono);font-size:.9rem;line-height:1.55;max-width:46ch}
 body.page-case .co-img{display:block;width:100%;max-width:440px;height:auto;margin-top:6px;border-radius:var(--rs-r-card);background:var(--rs-paper)}
 body.page-case .pv-txt{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:var(--space-3) var(--space-3) var(--space-3) 0}
+body.page-case .pv-lead strong{font-weight:700}
 body.page-case .pv-lead{font-family:var(--font-sans);font-weight:500;letter-spacing:-.03em;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.1;max-width:14ch}
 body.page-case .pv-txt p:not(.pv-lead){font-family:var(--font-mono);font-size:.88rem;line-height:1.55;color:var(--rs-muted);max-width:34ch}
 @media (max-width:900px){
