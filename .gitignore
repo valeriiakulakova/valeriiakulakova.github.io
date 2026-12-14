@@ -1,1 +1,13 @@
 .DS_Store
+
+# Secrets and private files: never publish
+.env
+.env.*
+*.pem
+*.key
+.claude/
+CLAUDE.md
+unterlagen/
+referenzen/
+_werkzeuge/
+*.bak*
