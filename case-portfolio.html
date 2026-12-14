@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="tdm-reservation" content="1">
 <title>Portfolio-Website · Valeriia Kulakova</title>
-<meta name="description" content="Portfolio-Website von Valeriia Kulakova, komplett per Vibe Coding entstanden. Ohne Template, ohne Framework. Pixel-Schrift und Porträt sind Code, keine Bilder.">
-<link rel="stylesheet" href="style.css?v=897c7d39">
+<meta name="description" content="Portfolio-Website von Valeriia Kulakova, gebaut mit Claude Code. Ohne Template, ohne Framework. Pixel-Schrift und Porträt sind Code, keine Bilder.">
+<link rel="stylesheet" href="style.css?v=7a12b394">
 <script src="nav.js?v=b4880cdd"></script>
 <script src="cursor.js?v=ee5aef79"></script>
 <script>document.documentElement.classList.add('js');</script>
@@ -23,7 +23,7 @@
 
   <div class="pf-intro">
     <p class="pf-keys"><span>Design + Code</span><i aria-hidden="true"></i><span>KI-gestützte Entwicklung</span><i aria-hidden="true"></i><span>2026</span></p>
-    <p class="pf-sub">Diese Website ist komplett per Vibe Coding entstanden. <span class="pf-mute">Ohne Template, ohne Framework. Pixel-Schrift und Porträt sind Code, keine Bilder.</span></p>
+    <p class="pf-sub">Diese Website habe ich mit Claude Code gebaut. <span class="pf-mute">Ohne Template, ohne Framework. Pixel-Schrift und Porträt sind Code, keine Bilder.</span></p>
     <dl class="pf-meta">
       <div><dt>Rolle</dt><dd>Product Builder, solo</dd></div>
       <div><dt>Zeitraum</dt><dd>November 2026</dd></div>
@@ -61,8 +61,134 @@
 </header>
 
 <main id="case">
-  <section class="sec paper pf-rest">
-    <p>[PLATZHALTER · Hier folgt der Rest der Seite: Idee, Arbeitsweise mit KI, Designsystem, Learnings.]</p>
+
+  <!-- How I work: process diagram. The dot runs through it once when it scrolls into view -->
+  <section class="sec paper pf-sec" aria-labelledby="pf-how">
+    <h2 id="pf-how">So arbeite ich mit KI</h2>
+    <p class="pf-lead">Claude Code schreibt den Code. Ich lege vorher fest, was gilt, und entscheide am Ende, was bleibt.</p>
+    <div class="pf-board pf-flow" id="pfFlow">
+      <ol class="pf-steps">
+        <li><span class="pf-who">ich</span><h3>Regeln</h3><p>Technik, Design und Verbote stehen in einer Datei</p></li>
+        <li><span class="pf-who">ich</span><h3>Auftrag</h3><p>Ein Schritt, mit Ziel und Beispielbildern</p></li>
+        <li><span class="pf-who">Claude</span><h3>Code</h3><p>Claude Code setzt um und macht Vorschläge</p></li>
+        <li><span class="pf-who">ich</span><h3>Prüfen</h3><p>Im Browser ansehen: behalten oder verwerfen</p></li>
+        <li class="pf-live"><span class="pf-who">ich</span><h3>Online</h3><p>Hochladen über Git, live auf GitHub Pages</p></li>
+      </ol>
+      <p class="pf-loop"><span>Passt es nicht, geht es zurück zum Auftrag</span></p>
+    </div>
+    <dl class="pf-split">
+      <div><dt>Von mir</dt><dd>Idee, Gestaltung, Regeln, Auswahl und die Entscheidung, was online geht.</dd></div>
+      <div><dt>Von Claude</dt><dd>Der Code, Varianten zum Vergleichen und die Suche nach Fehlern.</dd></div>
+    </dl>
+  </section>
+
+  <!-- Code board: technology, architecture, implementation. Excerpts are real lines from the project -->
+  <section class="sec paper pf-sec" aria-labelledby="pf-code">
+    <h2 id="pf-code">Ein Blick in den Code</h2>
+    <p class="pf-lead">Sechs Dateien und wozu es sie gibt. Alle Ausschnitte stammen aus dem echten Projekt.</p>
+    <div class="pf-board pf-cols">
+      <section class="pf-panel" aria-labelledby="pf-tech">
+        <h3 id="pf-tech">Technologie</h3>
+        <p class="pf-big">HTML, CSS und JavaScript. Mehr braucht diese Seite nicht.</p>
+        <p class="pf-foot">Als Entwicklerin habe ich mit Angular, React und .NET gearbeitet. Für wenige Seiten ohne Login wäre ein Framework nur Ballast.</p>
+      </section>
+      <section class="pf-panel" aria-labelledby="pf-arch">
+        <h3 id="pf-arch">Architektur</h3>
+        <p class="pf-root">portfolio/</p>
+        <ul class="pf-tree">
+          <li><button type="button" data-file="f0" aria-controls="f0" aria-pressed="true">CLAUDE.md</button></li>
+          <li><button type="button" data-file="f1" aria-controls="f1" aria-pressed="false">style.css</button></li>
+          <li><button type="button" data-file="f2" aria-controls="f2" aria-pressed="false">pixel.js</button></li>
+          <li><button type="button" data-file="f3" aria-controls="f3" aria-pressed="false">nav.js</button></li>
+          <li><button type="button" data-file="f4" aria-controls="f4" aria-pressed="false">sound.js</button></li>
+          <li><button type="button" data-file="f5" aria-controls="f5" aria-pressed="false">uebersetzung_en.py</button></li>
+        </ul>
+        <p class="pf-foot">Datei antippen, um den Code zu sehen. Regeln und Übersetzung liegen nur auf meinem Rechner, der Rest auf GitHub.</p>
+      </section>
+      <section class="pf-panel" aria-labelledby="pf-impl">
+        <h3 id="pf-impl">Umsetzung</h3>
+        <div class="pf-file" id="f0">
+          <h4>CLAUDE.md</h4>
+          <pre class="pf-code"><code><span>- Statische Seite, keine Frameworks, kein Build-Schritt.</span><span>- Nichts von fremden Servern: keine Skripte, keine Schriften, keine Einbettungen. Systemschriften oder Schriftdateien lokal aus `media/fonts/`.</span><span>- Kontrast mindestens WCAG AA: 4,5:1 für normalen, 3:1 für großen Text.</span><span>- Sichtbarer Fokusring auf allen interaktiven Elementen.</span><span>- Keine erfundenen Projekte, Zahlen, Kunden, Testimonials oder Auszeichnungen.</span></code></pre>
+          <p>Die Regeln. Claude liest sie bei jeder Aufgabe zuerst.</p>
+        </div>
+        <div class="pf-file" id="f1">
+          <h4>style.css</h4>
+          <pre class="pf-code"><code><span>body.page-home{</span><span>  --color-bg:#25252b;</span><span>  --color-text:#eceae6;</span><span>  --color-muted:#a9abb1;</span><span>  --color-portrait:#d9d8d5;</span><span>  --color-focus:#7cc4f5;</span></code></pre>
+          <p>Farben heißen nach ihrer Aufgabe. Ändere ich eine, ändert sie sich auf der ganzen Startseite.</p>
+        </div>
+        <div class="pf-file" id="f2">
+          <h4>pixel.js</h4>
+          <pre class="pf-code"><code><span>K: ['10001','10010','10100','11000','10100','10010','10001'],</span><span>V: ['10001','10001','10001','10001','10001','01010','00100'],</span></code></pre>
+          <p>Meine Pixel-Schrift. Jede Eins ist ein Quadrat, zusammen ergeben sie hier ein K und ein V.</p>
+        </div>
+        <div class="pf-file" id="f3">
+          <h4>nav.js</h4>
+          <pre class="pf-code"><code><span>const old = gen; gen++; cleanup(old);</span><span>if (push) history.pushState({ soft: true }, '', url);</span><span>document.title = doc.title;</span></code></pre>
+          <p>Seitenwechsel ohne Neuladen, damit der Ton weiterläuft. Vorher wird die alte Seite aufgeräumt.</p>
+        </div>
+        <div class="pf-file" id="f4">
+          <h4>sound.js</h4>
+          <pre class="pf-code"><code><span class="cm">// Safari sometimes reports "running" but plays nothing before the first click, so only the gesture counts</span><span>const ready = () =&gt; gestured &amp;&amp; !!ctx &amp;&amp; ctx.state === 'running';</span></code></pre>
+          <p>Safari meldet „läuft“, spielt aber noch nichts. Deshalb zählt erst der erste Klick.</p>
+        </div>
+        <div class="pf-file" id="f5">
+          <h4>uebersetzung_en.py</h4>
+          <pre class="pf-code"><code><span>if de not in t:</span><span>    if (de, en) in COMMON: continue   # nicht jede Seite hat alles aus COMMON</span><span>    print(f"FEHLT in {page}: {de[:90]}"); ok = False; continue</span><span>t = t.replace(de, en)</span></code></pre>
+          <p>Erzeugt die englischen Seiten. Fehlt eine Übersetzung, wird nichts veröffentlicht.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Design system: real tokens and components of this site -->
+  <section class="sec paper pf-sec" aria-labelledby="pf-ds">
+    <h2 id="pf-ds">Designsystem</h2>
+    <p class="pf-lead">Wenige Bausteine, die auf jeder Seite gleich aussehen. Dunkle Seiten zeigen, helle sind zum Lesen.</p>
+    <div class="pf-board pf-ds">
+      <section class="pf-panel" aria-labelledby="pf-col">
+        <h3 id="pf-col">Farben</h3>
+        <ul class="pf-sw">
+          <li><i class="sw-dark"></i><b>#25252B</b><span>Zeigen</span></li>
+          <li><i class="sw-light"></i><b>#C9CACD</b><span>Lesen</span></li>
+          <li><i class="sw-text"></i><b>#ECEAE6</b><span>Text</span></li>
+          <li><i class="sw-blue"></i><b>#4F9FE6</b><span>Ordner</span></li>
+          <li><i class="sw-orange"></i><b>#FF5A1F</b><span>Akzent</span></li>
+        </ul>
+      </section>
+      <section class="pf-panel" aria-labelledby="pf-type">
+        <h3 id="pf-type">Schriften</h3>
+        <ul class="pf-fonts">
+          <li><span class="pf-aa">Aa</span><b>Helvetica</b><span>zum Lesen</span></li>
+          <li><span class="pf-aa mono">Aa</span><b class="mono">Monospace</b><span>für Beschriftungen</span></li>
+          <li><span class="pf-aa"><span data-pixel>AB</span></span><b>Pixel, 5 × 7</b><span>für Namen und Titel</span></li>
+        </ul>
+      </section>
+      <section class="pf-panel" aria-labelledby="pf-comp">
+        <h3 id="pf-comp">Zustände</h3>
+        <ul class="pf-states">
+          <li><span class="st">( link )</span><span>normal</span></li>
+          <li><span class="st st-u">( link )</span><span>Maus darüber oder aktuelle Seite</span></li>
+          <li><span class="st st-f">( link )</span><span>mit der Tastatur ausgewählt</span></li>
+        </ul>
+        <p class="pf-foot">Kein Zustand hängt nur an einer Farbe.</p>
+      </section>
+      <section class="pf-panel" aria-labelledby="pf-try">
+        <h3 id="pf-try">Pixel-Schrift ausprobieren</h3>
+        <div class="pf-out" id="pfOut" aria-hidden="true"></div>
+        <label class="pf-in"><span>Dein Wort</span><input id="pfIn" type="text" maxlength="8" value="HALLO" autocomplete="off" spellcheck="false"></label>
+      </section>
+    </div>
+  </section>
+
+  <!-- What didn't work right away: taken from the commit history -->
+  <section class="sec paper pf-sec" aria-labelledby="pf-fail">
+    <h2 id="pf-fail">Was nicht auf Anhieb ging</h2>
+    <ol class="pf-fails">
+      <li><h3>Der Ton blieb in Safari stumm</h3><p>Safari gab an, dass Musik läuft, vor dem ersten Klick war aber nichts zu hören.</p><p><b>Jetzt</b> startet der Ton erst mit einem Klick, und die Anzeige stimmt.</p></li>
+      <li><h3>Alte Version trotz Update</h3><p>Browser zeigten nach dem Hochladen noch die gespeicherten Dateien.</p><p><b>Jetzt</b> bekommen CSS und Skripte automatisch eine Versionsnummer.</p></li>
+      <li><h3>Musik beim Öffnen störte</h3><p>Das kam als Feedback, nachdem ich sie standardmäßig eingeschaltet hatte.</p><p><b>Jetzt</b> ist der Ton aus, bis man ihn einschaltet.</p></li>
+    </ol>
   </section>
   <footer class="legal"><a href="impressum.html">( impressum )</a><a href="datenschutz.html">( datenschutz )</a></footer>
 </main>
@@ -81,6 +207,30 @@
   v.addEventListener('play',label); v.addEventListener('pause',label);
   if(!reduce) v.play().catch(label);
   label();
+})();
+/* Process diagram: the dot starts once the diagram is in view */
+(function(){
+  const f=document.getElementById('pfFlow'); if(!f) return;
+  const o=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ f.classList.add('run'); o.disconnect(); } },{threshold:.25});
+  o.observe(f);
+})();
+/* File tree: shows one excerpt at a time. Without JavaScript all excerpts are visible */
+(function(){
+  const bs=[...document.querySelectorAll('[data-file]')];
+  const show=id=>bs.forEach(b=>{ const on=b.dataset.file===id; b.setAttribute('aria-pressed',String(on)); document.getElementById(b.dataset.file).hidden=!on; });
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    show(b.dataset.file);
+    // Stacked layout (phone): bring the code into view, otherwise the tap seems to do nothing
+    if(matchMedia('(max-width:900px)').matches) document.getElementById(b.dataset.file).scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+  }));
+  if(bs.length) show(bs[0].dataset.file);
+})();
+/* Try the pixel font: umlauts are written out because the font has none */
+(function(){
+  const i=document.getElementById('pfIn'), out=document.getElementById('pfOut'); if(!i||!out||!window.PixelFont) return;
+  const draw=()=>{ const w=i.value.toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ẞ/g,'SS').trim(); out.replaceChildren(...(w?[PixelFont.svgFor(w,{dots:3})]:[])); };
+  i.addEventListener('input',draw); draw();
 })();
 </script>
 </body>

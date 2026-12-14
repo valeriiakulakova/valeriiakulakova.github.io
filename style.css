@@ -1373,6 +1373,13 @@ body.page-pf{
   --pf-frame-line:rgba(236,234,230,.16);
   --pf-on-dark:#eceae6;
   --pf-btn-glass:rgba(14,15,18,.6);
+  --pf-board:#0e0f12;                /* dark boards on the light page */
+  --pf-panel:#1b1c20;
+  --pf-line:rgba(236,234,230,.2);
+  --pf-grid:rgba(236,234,230,.05);
+  --pf-soft:#a9abb1;                /* approx. 7:1 on the panel */
+  --pf-focus:#7cc4f5;
+  --pf-flow-time:4s;
   --pf-run-time:38s;                /* one loop of the stack line, slow on purpose */
 }
 body.page-pf .pf-logo{width:auto}
@@ -1410,7 +1417,6 @@ body.page-pf .pf-meta div{display:flex;justify-content:space-between;gap:16px;pa
 body.page-pf .pf-meta div:last-child{border-bottom:1px solid var(--rs-line)}
 body.page-pf .pf-meta dt{font-family:var(--font-mono);font-size:var(--text-label);color:var(--rs-muted)}
 body.page-pf .pf-meta dd{text-align:right;color:var(--rs-ink)}
-body.page-pf .pf-rest{color:var(--rs-muted)}
 @media (prefers-reduced-motion:reduce){body.page-pf .pf-track{animation:none}}
 @media (max-width:700px){
   body.page-pf .pf-intro{grid-template-columns:1fr}
@@ -1424,3 +1430,116 @@ body.page-pf .pf-rest{color:var(--rs-muted)}
   body.page-pf .pf-run{flex-basis:calc(100% - 80px)}
   body.page-pf .pf-src{width:100%;justify-content:center}
 }
+
+/* Sections below the hero: light page, dark boards */
+body.page-pf .pf-sec{padding-top:var(--space-5);padding-bottom:var(--space-5)}
+body.page-pf .pf-sec > *{max-width:1100px;margin-left:auto;margin-right:auto}
+body.page-pf .pf-sec h2{font-size:var(--text-title);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+body.page-pf .pf-lead{margin-top:var(--space-2);margin-bottom:var(--space-4);font-size:var(--text-lead-s);line-height:1.45;color:var(--rs-muted)}
+body.page-pf .pf-sec ul,body.page-pf .pf-sec ol{list-style:none;padding-left:0}
+body.page-pf .pf-board{background:var(--pf-board);color:var(--pf-on-dark);border-radius:var(--radius-s);padding:var(--space-2)}
+body.page-pf .pf-panel{display:flex;flex-direction:column;min-width:0;background:var(--pf-panel);padding:var(--space-3)}
+body.page-pf .pf-panel h3{font-family:var(--font-mono);font-size:var(--text-label);font-weight:400;color:var(--pf-soft);margin-bottom:var(--space-4)}
+body.page-pf .pf-foot{margin-top:auto;padding-top:var(--space-3);font-size:var(--text-body-mono);line-height:1.5;color:var(--pf-soft)}
+body.page-pf .mono{font-family:var(--font-mono)}
+
+/* Process diagram: boxes on a faint grid; the dot passes behind the boxes */
+body.page-pf .pf-flow{padding:var(--space-5) var(--space-4);background-image:linear-gradient(var(--pf-grid) 1px,transparent 1px),linear-gradient(90deg,var(--pf-grid) 1px,transparent 1px);background-size:40px 40px}
+body.page-pf .pf-steps{--gap:32px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+body.page-pf .pf-steps::before{content:"";position:absolute;z-index:-2;left:0;right:0;top:50%;height:1px;background:var(--pf-soft)}
+body.page-pf .pf-steps::after{content:"";position:absolute;z-index:-1;left:8%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--color-accent-dot)}
+body.page-pf .pf-flow.run .pf-steps::after{animation:pf-flow var(--pf-flow-time) linear both}
+@keyframes pf-flow{to{left:calc(80% + 6px)}}
+body.page-pf .pf-steps li{background:var(--pf-panel);border:1px solid var(--pf-soft);padding:var(--space-2)}
+body.page-pf .pf-steps h3{font-family:var(--font-mono);font-size:1.05rem;font-weight:500;margin:var(--space-3) 0 var(--space-1)}
+body.page-pf .pf-steps p{font-size:var(--text-body-mono);line-height:1.4;color:var(--pf-soft)}
+body.page-pf .pf-who{display:inline-block;font-family:var(--font-mono);font-size:.8rem;line-height:1.4;padding:1px 8px;border:1px solid var(--pf-line)}
+body.page-pf .pf-steps .pf-live{background:var(--pf-on-dark);border-color:var(--pf-on-dark);color:var(--pf-board)}
+body.page-pf .pf-steps .pf-live p{color:var(--rs-muted)}
+body.page-pf .pf-live .pf-who{border-color:var(--rs-muted)}
+body.page-pf .pf-loop{position:relative;width:calc(40% + 13px);margin:8px auto 0;margin-left:calc(30% - 6px);padding:20px 12px 10px;border:1px dashed var(--pf-soft);border-top:0;text-align:center;font-family:var(--font-mono);font-size:.8rem;line-height:1.4;color:var(--pf-on-dark)}
+body.page-pf .pf-loop::before{content:"";position:absolute;left:-5px;top:-2px;border:5px solid transparent;border-top:0;border-bottom:8px solid var(--pf-soft)}
+body.page-pf .pf-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-3)}
+body.page-pf .pf-split dt{font-family:var(--font-mono);font-size:var(--text-label);color:var(--rs-muted)}
+body.page-pf .pf-split dd{margin-top:4px;max-width:44ch}
+
+/* Code board */
+body.page-pf .pf-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:var(--space-2);min-height:500px}
+body.page-pf .pf-big{font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.2;letter-spacing:-.02em}
+body.page-pf .pf-root{font-family:var(--font-mono);font-size:var(--text-body-mono)}
+body.page-pf .pf-tree{margin-top:4px;margin-left:6px;border-left:1px solid var(--pf-line)}
+body.page-pf .pf-tree button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 8px 0 0;background:none;border:0;color:var(--pf-soft);font-family:var(--font-mono);font-size:var(--text-body-mono);text-align:left;cursor:pointer}
+body.page-pf .pf-tree button::before{content:"";flex:none;width:14px;height:1px;background:var(--pf-line)}
+body.page-pf .pf-tree button:hover{color:var(--pf-on-dark)}
+body.page-pf .pf-tree button[aria-pressed="true"]{color:var(--pf-on-dark);text-decoration:underline;text-underline-offset:5px}
+body.page-pf .pf-tree button[aria-pressed="true"]::before{height:7px;width:7px;margin:0 3px 0 4px;background:var(--color-accent-dot)}
+body.page-pf .pf-tree button:focus-visible,body.page-pf .pf-in input:focus-visible{outline:2px solid var(--pf-focus);outline-offset:2px}
+body.page-pf .pf-file{flex:1;display:flex;flex-direction:column}
+body.page-pf .pf-file[hidden]{display:none}
+body.page-pf .pf-file h4{font-family:var(--font-mono);font-size:var(--text-body-mono);font-weight:400;margin-bottom:var(--space-2)}
+body.page-pf .pf-file > p{margin-top:auto;padding-top:var(--space-3);font-size:1rem;line-height:1.45}
+body.page-pf .pf-code{font-family:var(--font-mono);font-size:.82rem;line-height:1.65;border-left:1px solid var(--pf-line)}
+body.page-pf .pf-code code{display:block;font:inherit;counter-reset:ln}
+body.page-pf .pf-code span{position:relative;display:block;padding-left:44px;white-space:pre-wrap;overflow-wrap:anywhere;counter-increment:ln}
+body.page-pf .pf-code span::before{content:counter(ln);position:absolute;left:0;width:28px;text-align:right;color:var(--pf-soft)}
+body.page-pf .pf-code .cm{color:var(--pf-soft)}
+
+/* Design system board */
+body.page-pf .pf-ds{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+body.page-pf .pf-sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;font-size:.8rem;line-height:1.4}
+body.page-pf .pf-sw i{display:block;aspect-ratio:3/4;margin-bottom:10px;border:1px solid var(--pf-line)}
+body.page-pf .pf-sw b,body.page-pf .pf-fonts b{display:block;font-weight:400}
+body.page-pf .pf-sw b{font-family:var(--font-mono);font-size:.75rem}
+body.page-pf .pf-sw span,body.page-pf .pf-fonts li > span:last-child,body.page-pf .pf-states li > span:last-child{color:var(--pf-soft)}
+body.page-pf .sw-dark{background:var(--surface-dark)}
+body.page-pf .sw-light{background:var(--surface-light)}
+body.page-pf .sw-text{background:var(--snd-text)}
+body.page-pf .sw-blue{background:var(--color-accent-blue)}
+body.page-pf .sw-orange{background:var(--color-accent)}
+body.page-pf .pf-fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);font-size:.9rem;line-height:1.4}
+body.page-pf .pf-aa{display:flex;align-items:center;height:80px;margin-bottom:10px;font-size:clamp(2.6rem,5vw,4rem);line-height:1}
+body.page-pf .pf-aa [data-pixel]{display:block}
+body.page-pf .pf-aa .px{display:block;height:46px;width:auto}
+body.page-pf .pf-states{font-size:.9rem}
+body.page-pf .pf-states li{display:grid;grid-template-columns:110px 1fr;gap:var(--space-2);align-items:center;min-height:52px;border-top:1px solid var(--pf-line)}
+body.page-pf .st{justify-self:start;font-family:var(--font-mono);padding:4px}
+body.page-pf .st-u{text-decoration:underline;text-underline-offset:4px}
+body.page-pf .st-f{outline:2px solid var(--pf-focus);outline-offset:2px;border-radius:4px}
+body.page-pf .pf-out{flex:1;display:flex;align-items:center;min-height:120px}
+body.page-pf .pf-out svg{display:block;width:100%;height:auto;max-height:110px}
+body.page-pf .pf-in{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-3);font-family:var(--font-mono);font-size:var(--text-label);color:var(--pf-soft)}
+body.page-pf .pf-in input{flex:1;min-width:0;min-height:44px;padding:0 12px;font-family:var(--font-mono);font-size:1rem;text-transform:uppercase;color:var(--pf-on-dark);background:var(--pf-board);border:1px solid var(--pf-soft);border-radius:0}
+
+/* What didn't work right away */
+body.page-pf .pf-fails{margin-top:var(--space-4)}
+body.page-pf .pf-fails li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1) var(--space-4);padding:var(--space-3) 0;border-top:1px solid var(--rs-line)}
+body.page-pf .pf-fails h3{font-size:var(--text-card-h);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+body.page-pf .pf-fails p{font-size:1rem;line-height:1.5;color:var(--rs-muted)}
+body.page-pf .pf-fails b{font-weight:600;color:var(--rs-ink)}
+body.page-pf .legal a,body.page-pf .legal a:hover{color:var(--rs-muted)}
+
+@media (max-width:900px){
+  body.page-pf .pf-cols{grid-template-columns:1fr;min-height:0}
+  body.page-pf .pf-flow{padding:var(--space-3)}
+  body.page-pf .pf-steps{--gap:28px;grid-template-columns:1fr}
+  body.page-pf .pf-steps::before{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto}
+  body.page-pf .pf-steps::after{left:50%;top:8%}
+  @keyframes pf-flow-down{to{top:92%}}
+  body.page-pf .pf-flow.run .pf-steps::after{animation-name:pf-flow-down}
+  body.page-pf .pf-steps h3{margin-top:12px}
+  body.page-pf .pf-loop{width:auto;margin:var(--space-3) 0 0;padding:12px;border-top:1px dashed var(--pf-soft)}
+  body.page-pf .pf-loop::before{display:none}
+  body.page-pf .pf-file{min-height:300px}
+}
+@media (max-width:700px){
+  body.page-pf .pf-board{padding:8px}
+  body.page-pf .pf-flow{padding:var(--space-2)}
+  body.page-pf .pf-panel{padding:var(--space-2)}
+  body.page-pf .pf-panel h3{margin-bottom:var(--space-3)}
+  body.page-pf .pf-ds,body.page-pf .pf-split,body.page-pf .pf-fails li{grid-template-columns:minmax(0,1fr)}
+  body.page-pf .pf-split{gap:var(--space-2)}
+  body.page-pf .pf-sw,body.page-pf .pf-fonts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.page-pf .pf-fonts{font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){body.page-pf .pf-flow.run .pf-steps::after{animation:none;left:calc(80% + 6px)}}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){body.page-pf .pf-flow.run .pf-steps::after{left:50%;top:92%}}
