@@ -6,7 +6,7 @@
 <meta name="tdm-reservation" content="1">
 <title>Portfolio website · Valeriia Kulakova</title>
 <meta name="description" content="Valeriia Kulakova’s portfolio website, built with Claude Code. No template, no framework. The pixel font and the portrait are code, not images.">
-<link rel="stylesheet" href="style.css?v=dd2ba365">
+<link rel="stylesheet" href="style.css?v=48deb558">
 <script src="nav.js?v=b4880cdd"></script>
 <script src="cursor.js?v=ee5aef79"></script>
 <script>document.documentElement.classList.add('js');</script>
@@ -104,7 +104,7 @@
           <li><button type="button" data-file="f2" aria-controls="f2" aria-pressed="false"><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3"/></svg>pixel.js</button></li>
           <li><button type="button" data-file="f3" aria-controls="f3" aria-pressed="false"><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3"/></svg>nav.js</button></li>
           <li><button type="button" data-file="f4" aria-controls="f4" aria-pressed="false"><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3"/></svg>sound.js</button></li>
-          <li><button type="button" data-file="f5" aria-controls="f5" aria-pressed="false"><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3"/></svg>uebersetzung_en.py</button></li>
+          <li><button type="button" data-file="f5" aria-controls="f5" aria-pressed="false"><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3"/></svg>translate.py</button></li>
         </ul>
       </section>
       <section class="pf-panel pf-impl" aria-labelledby="pf-impl">
@@ -140,11 +140,46 @@
           <p>Safari says “running” but plays nothing yet. So only the first click counts.</p>
         </div>
         <div class="pf-file" id="f5">
-          <h4>uebersetzung_en.py</h4>
-          <pre class="pf-code"><code><span><i class="k">if</i> de <i class="k">not</i> <i class="k">in</i> t:</span><span>    <i class="k">if</i> (de, en) <i class="k">in</i> COMMON: <i class="k">continue</i>   <i class="cm"># nicht jede Seite hat alles aus COMMON</i></span><span>    <i class="k">print</i>(f<i class="s">"FEHLT in {page}: {de[:90]}"</i>); ok = <i class="k">False</i>; <i class="k">continue</i></span><span>t = t.replace(de, en)</span></code></pre>
+          <h4>translate.py</h4>
+          <pre class="pf-code"><code><span><i class="k">if</i> de <i class="k">not</i> <i class="k">in</i> t:</span><span>    <i class="k">if</i> (de, en) <i class="k">in</i> COMMON: <i class="k">continue</i>   <i class="cm"># not every page uses all of COMMON</i></span><span>    <i class="k">print</i>(f<i class="s">"MISSING in {page}: {de[:90]}"</i>); ok = <i class="k">False</i>; <i class="k">continue</i></span><span>t = t.replace(de, en)</span></code></pre>
           <div class="pf-res" aria-hidden="true"><span class="mono" lang="de">( about )</span><svg class="arr" viewBox="0 0 40 10"><path d="M0 5h38M33 1l5 4-5 4"/></svg><span class="mono" lang="en">( about )</span></div>
           <p>Generates the English pages. If a translation is missing, nothing gets published.</p>
         </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Testing: left the output of tools/check_site.py for a broken and a fixed commit, right what is tested by hand -->
+  <section class="sec paper pf-sec" aria-labelledby="pf-test">
+    <h2 id="pf-test">How I test</h2>
+    <p class="pf-lead">If a script can check it, a script does. I test the rest in the browser.</p>
+    <div class="pf-board pf-tests">
+      <section class="pf-panel" aria-labelledby="pf-auto">
+        <h3 id="pf-auto">Automatic, before every commit</h3>
+        <div class="pf-term" lang="en">
+          <p class="cmd">git commit</p>
+          <p class="bad">✗ links and files</p>
+          <p class="sub">broken link: projekt.html in impressum.html</p>
+          <p class="end">Stopped. Please fix the problems above.</p>
+          <p class="cmd">git commit</p>
+          <p>✓ links and files</p>
+          <p>✓ one h1 per page</p>
+          <p>✓ translations</p>
+          <p>✓ version numbers</p>
+          <p>✓ no secrets</p>
+          <p class="end">All checks passed.</p>
+        </div>
+        <p class="pf-tnote">The checks are tested too: 12 tests, most of them break something on purpose. After every push, it all runs again on GitHub.</p>
+        <a class="pf-tlink" href="https://github.com/valeriiakulakova/valeriiakulakova.github.io/tree/main/tools">Script and tests on GitHub</a>
+      </section>
+      <section class="pf-panel" aria-labelledby="pf-hand">
+        <h3 id="pf-hand">By hand, in the browser</h3>
+        <dl class="pf-hand">
+          <div><dt>Layout</dt><dd>From a small 320 px phone to a large screen.</dd></div>
+          <div><dt>Keyboard</dt><dd>Everything within reach, focus always visible.</dd></div>
+          <div><dt>Sound and video</dt><dd>Starts, stops and keeps playing from page to page.</dd></div>
+          <div><dt>Reduced motion</dt><dd>Turn off animations in your system and everything shows right away.</dd></div>
+        </dl>
       </section>
     </div>
   </section>

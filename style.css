@@ -1297,7 +1297,7 @@ body.page-legal .lg-top a:hover{text-decoration:underline}
 body.page-legal .lg-top nav{display:flex;gap:clamp(8px,1.6vw,20px)}
 body.page-legal .lg{flex:1;width:100%;max-width:44rem;margin:0 auto;padding:clamp(48px,10vh,120px) var(--gutter) clamp(64px,12vh,140px)}
 body.page-legal .lg-note{font-family:var(--font-mono);font-size:.85rem;color:var(--color-muted);border:1px solid var(--color-line);border-radius:8px;padding:10px 14px;margin-bottom:40px}
-body.page-legal h1{font-weight:500;letter-spacing:-.04em;line-height:1;font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:40px}
+body.page-legal h1{font-weight:500;letter-spacing:-.04em;line-height:1;font-size:min(9vw,clamp(2.4rem,6vw,4.4rem));margin-bottom:40px}
 body.page-legal h2{font-family:var(--font-mono);font-weight:400;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--color-muted);margin:36px 0 8px}
 body.page-legal ul{padding-left:1.2em;display:grid;gap:8px}
 body.page-legal .ph{font-family:var(--font-mono);font-size:.85em;background:var(--color-text);color:var(--color-bg);padding:1px 6px;border-radius:4px}
@@ -1560,6 +1560,21 @@ body.page-pf .st-u{text-decoration:underline;text-underline-offset:4px}
 body.page-pf .st-f{outline:2px solid var(--pf-focus);outline-offset:2px;border-radius:4px}
 
 /* Technical decisions */
+/* Testing: terminal output and the list of manual checks */
+body.page-pf .pf-tests{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+body.page-pf .pf-term{padding:14px var(--space-2);background:var(--pf-board);font-family:var(--font-mono);font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}
+body.page-pf .pf-term .cmd::before{content:"$ ";color:var(--pf-soft)}
+body.page-pf .pf-term .bad{color:var(--pf-string)}
+body.page-pf .pf-term .sub{padding-left:2ch}
+body.page-pf .pf-term .end{color:var(--pf-soft)}
+body.page-pf .pf-term .end + .cmd{margin-top:14px}
+body.page-pf .pf-tnote{margin-top:var(--space-2);font-size:.95rem;line-height:1.45}
+body.page-pf .pf-tlink{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-family:var(--font-mono);font-size:.85rem;color:var(--pf-on-dark);text-decoration:underline;text-underline-offset:4px}
+body.page-pf .pf-tlink:focus-visible{outline:2px solid var(--pf-focus);outline-offset:3px}
+body.page-pf .pf-hand{display:flex;flex-direction:column;flex:1}
+body.page-pf .pf-hand div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0;border-top:1px solid var(--pf-line)}
+body.page-pf .pf-hand dt{font-size:1.15rem;letter-spacing:-.02em;line-height:1.3}
+body.page-pf .pf-hand dd{margin:4px 0 0;font-size:.95rem;line-height:1.45;color:var(--pf-soft)}
 body.page-pf .pf-decs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 body.page-pf .pf-decs .num{display:block;margin-bottom:14px}
 body.page-pf .pf-decs .num .px{display:block;height:18px;width:auto;color:var(--color-accent-dot)}
@@ -1609,7 +1624,7 @@ body.page-pf .legal a,body.page-pf .legal a:hover{color:var(--rs-muted)}
   body.page-pf .pf-steps ul li{padding:0;border:0}
   body.page-pf .pf-loop{width:auto;margin:12px 0 0;padding:10px;border-top:1px dashed var(--pf-soft)}
   body.page-pf .pf-loop::before{display:none}
-  body.page-pf .pf-cols,body.page-pf .pf-ds,body.page-pf .pf-learn,body.page-pf .pf-decs{grid-template-columns:minmax(0,1fr)}
+  body.page-pf .pf-cols,body.page-pf .pf-ds,body.page-pf .pf-learn,body.page-pf .pf-decs,body.page-pf .pf-tests{grid-template-columns:minmax(0,1fr)}
   body.page-pf .pf-tech{display:flex}
   body.page-pf .pf-stack{margin-top:var(--space-2)}
   /* File names as a compact two-column grid, so the code stays close to the tap */

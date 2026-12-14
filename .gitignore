@@ -11,3 +11,6 @@ unterlagen/
 referenzen/
 _werkzeuge/
 *.bak*
+
+# Python
+__pycache__/
