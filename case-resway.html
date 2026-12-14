@@ -9,7 +9,7 @@
 <link rel="icon" href="media/icon/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="media/icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/icon/icon-180.png">
-<link rel="stylesheet" href="style.css?v=48deb558">
+<link rel="stylesheet" href="style.css?v=3ea8fdb2">
 <script src="nav.js?v=b4880cdd"></script>
 <script src="cursor.js?v=ee5aef79"></script>
 <script>document.documentElement.classList.add('js');</script>
@@ -103,7 +103,7 @@
 
 
 <!-- Problem -->
-<section class="sec paper" id="problem" aria-labelledby="problem-t">
+<section class="sec paper" id="problem" data-part="Problem" aria-labelledby="problem-t">
   <div class="sh">
     <h2 id="problem-t">Das Problem</h2>
     <p class="sh-txt">Die Hürde ist der Moment des Anfangens. Nach ein paar Tagen Pause wächst der Abstand zur Routine jeden Tag.</p>
@@ -172,7 +172,7 @@
 </section>
 
 <!-- Process: persona and low-fi → hi-fi -->
-<section class="sec paper line" id="process" aria-labelledby="proc-t">
+<section class="sec paper line" id="process" data-part="Prozess" aria-labelledby="proc-t">
   <div class="sh">
     <h2 id="proc-t">Prozess</h2>
   </div>
@@ -244,7 +244,7 @@
 </section>
 
 <!-- System overview -->
-<section class="sec warm" id="overview" aria-labelledby="ov-t">
+<section class="sec warm" id="overview" data-part="Die App" aria-labelledby="ov-t">
   <div class="ov-intro">
   <div class="sh">
     <h2 id="ov-t">Die App</h2>
@@ -275,7 +275,7 @@
 </section>
 
 <!-- Testing -->
-<section class="sec ink" id="testing" aria-labelledby="testing-t">
+<section class="sec ink" id="testing" data-part="Testing" aria-labelledby="testing-t">
   <div class="sh">
     <h2 id="testing-t">Testing</h2>
     <p class="sh-txt">Mid-Fi · 2 Personen · 6 Aufgaben. Das Konzept hat im Test funktioniert. Gestolpert sind beide über einzelne Wörter.</p>
@@ -308,7 +308,7 @@
 </section>
 
 <!-- Measuring success: impact chain, North Star, one KPI (all hypothesis) -->
-<section class="sec paper line" id="measure" aria-labelledby="measure-t">
+<section class="sec paper line" id="measure" data-part="Messen" aria-labelledby="measure-t">
   <div class="sh">
     <h2 id="measure-t">Erfolg messen</h2>
   </div>
@@ -322,7 +322,7 @@
 </section>
 
 <!-- AI -->
-<section class="sec paper" id="ai" aria-labelledby="ai-t">
+<section class="sec paper" id="ai" data-part="KI" aria-labelledby="ai-t">
   <div class="sh">
     <h2 id="ai-t">KI im Prozess</h2>
   </div>
@@ -347,7 +347,7 @@
 </section>
 
 <!-- Learnings -->
-<section class="sec ink" id="learnings" aria-labelledby="learn-t">
+<section class="sec ink" id="learnings" data-part="Learnings" aria-labelledby="learn-t">
   <div class="sh">
     <h2 id="learn-t">Learnings &amp; Ausblick</h2>
   </div>
@@ -370,10 +370,9 @@
 </main>
 
 <script>
-/* Project page: pulse to the beat of the music, section bar
+/* Project page: pulse to the beat of the music
    - --beat (0 … 1) follows the bass hits of the current page music; app images, video and icon briefly grow a little
-   - Section bar: on the left edge (phone: top), shows the current section, click jumps there
-   - Reduced motion: no pulsing, jump without smooth scrolling */
+   - Reduced motion: no pulsing */
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const body=document.body;
@@ -392,26 +391,6 @@
     })();
   }
 
-  // Section bar
-  const parts=[['problem','Problem'],['process','Prozess'],['overview','Die App'],['testing','Testing'],['measure','Messen'],['ai','KI'],['learnings','Learnings']]
-    .filter(([id])=>document.getElementById(id));
-  const rail=document.createElement('nav');
-  rail.className='rail'; rail.setAttribute('aria-label','Abschnitte');
-  rail.innerHTML=parts.map(([id,name],i)=>`<a href="#${id}"><i aria-hidden="true"></i><span>${name}</span></a>`).join('');
-  body.appendChild(rail);
-  const links=[...rail.querySelectorAll('a')];
-  links.forEach(a=>a.addEventListener('click',e=>{
-    const el=document.getElementById(a.hash.slice(1)); if(!el) return;
-    e.preventDefault(); el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-    history.replaceState(history.state,'',a.hash);
-  }));
-  const setActive=id=>links.forEach(a=>{ if(a.hash==='#'+id) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); }),{rootMargin:'-45% 0px -50% 0px'});
-  parts.forEach(([id])=>io.observe(document.getElementById(id)));
-  // show only once the intro is over
-  const first=document.getElementById(parts[0][0]);
-  const show=()=>rail.classList.toggle('on', first.getBoundingClientRect().top < innerHeight*0.7);
-  addEventListener('scroll',show,{passive:true}); show();
 })();
 </script>
 
@@ -435,37 +414,7 @@
   io.observe(lo);
 })();
 </script>
-<script>
-/* Nav on swipe up: once the nav has scrolled out of view at the top, it reappears as a fixed bar
-   as soon as you swipe up a bit. Scrolling down hides it again. */
-(function(){
-  const nav=document.querySelector('.h3-top nav'); if(!nav) return;
-  const bar=document.createElement('div'); bar.className='pinbar'; bar.setAttribute('aria-hidden','true'); bar.inert=true;
-  const n=nav.cloneNode(true); n.setAttribute('aria-label','Hauptnavigation, oben fixiert'); const up=document.createElement('a'); up.href='#hero'; up.className='pin-top'; up.setAttribute('data-top',''); up.innerHTML='( <span class="pt-l">nach oben </span>↑ )'; up.setAttribute('aria-label','Nach oben'); bar.append(up,n); document.body.appendChild(bar);
-  let last=scrollY, shown=false;
-  function set(v){
-    if(v===shown) return; shown=v;
-    bar.classList.toggle('on',v); bar.setAttribute('aria-hidden',v?'false':'true'); bar.inert=!v;
-    document.body.style.setProperty('--pin-h',bar.offsetHeight+'px'); document.body.classList.toggle('pin-on',v);
-  }
-  // Back to top: smooth scroll (instant with reduced motion), then focus the top of the page
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let jumping=false;
-  document.querySelectorAll('[data-top]').forEach(a=>a.addEventListener('click',e=>{
-    e.preventDefault(); set(false); jumping=true;
-    scrollTo({top:0,behavior:reduce?'auto':'smooth'});
-    const h=document.getElementById('hero'); if(h){ h.setAttribute('tabindex','-1'); h.setAttribute('data-softfocus',''); h.focus({preventScroll:true}); }
-  }));
-  addEventListener('scroll',()=>{
-    const y=scrollY, d=y-last;
-    if(jumping){ if(y<5) jumping=false; last=y; return; }
-    if(nav.getBoundingClientRect().bottom>0) set(false);
-    else if(d<-4) set(true);
-    else if(d>4) set(false);
-    last=y;
-  },{passive:true});
-})();
-</script>
+<script src="case.js?v=6e82c17c"></script>
 
 <script>
 /* Sound is off by default. Anyone who hasn't chosen yet in this visit gets a one-time offer here to keep watching with music. */
@@ -566,20 +515,7 @@
   // Lines draw themselves when scrolled into view
   document.querySelectorAll('.pauseline path,.path4 path,.desk-lines path').forEach(p=>p.style.setProperty('--len',Math.ceil(p.getTotalLength())));
   io(document.querySelectorAll('.pauseline,.path4,.desk-lines,.chain'),el=>el.classList.add('in'),.4);
-  // Calm reveal
-  // Appear in order: heading, then text, then cards and images; things entering view together appear staggered
   io(document.querySelectorAll('.mk-anim'),el=>el.classList.add('in'),.4);
-  const rv=[...document.querySelectorAll('.sh h2,.sh .sh-txt,.vi-txt,.vi-img,.pv-row > *,.facts > div,.stat,.quote-row > *,.dec4 > *,.voices,.bigquote,.flowvid .fv-dev,.flowvid figcaption,.feat-txt,.feat-img,.ba,.result li,.cols4 li,.learn li,.next li,.amap,.af-ins,.ba3-item,.pop,.chain li')];
-  document.querySelectorAll('.feat').forEach((f,i)=>{const img=f.querySelector('.feat-img'); if(img) img.classList.add(i%2?'rv-l':'rv-r');});
-  rv.forEach(el=>el.classList.add('rv'));
-  if(!reduce){
-    const ro=new IntersectionObserver(es=>{
-      es.filter(e=>e.isIntersecting).map(e=>e.target)
-        .sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)
-        .forEach((el,i)=>{el.style.transitionDelay=Math.min(i,5)*110+'ms'; el.classList.add('in'); ro.unobserve(el); el.addEventListener('transitionend',()=>{el.style.transitionDelay='';},{once:true});});
-    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-    rv.forEach(el=>ro.observe(el));
-  } else rv.forEach(el=>el.classList.add('in'));
   // Level picker
   const S=[{n:'1',t:'1 km',l:'Mini-Version · der kleinste Schritt'},{n:'2,5',t:'2,5 km',l:'Halbe Version · die Hälfte von sonst'},{n:'5',t:'5 km',l:'Ganze Version · wie vor der Pause'}];
   const card=document.getElementById('uiStufe');

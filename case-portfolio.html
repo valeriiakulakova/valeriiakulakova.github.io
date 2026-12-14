@@ -9,7 +9,7 @@
 <link rel="icon" href="media/icon/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="media/icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/icon/icon-180.png">
-<link rel="stylesheet" href="style.css?v=48deb558">
+<link rel="stylesheet" href="style.css?v=3ea8fdb2">
 <script src="nav.js?v=b4880cdd"></script>
 <script src="cursor.js?v=ee5aef79"></script>
 <script>document.documentElement.classList.add('js');</script>
@@ -66,7 +66,7 @@
 <main id="case">
 
   <!-- How I work: every step has its own small picture. The dot runs through the diagram once -->
-  <section class="sec paper pf-sec" aria-labelledby="pf-how">
+  <section class="sec paper pf-sec" id="how" data-part="Arbeitsweise" aria-labelledby="pf-how">
     <h2 id="pf-how">So arbeite ich mit KI</h2>
     <p class="pf-lead">Claude schreibt den Code. Verantwortlich für das Ergebnis bin ich.</p>
     <div class="pf-board pf-flow" id="pfFlow">
@@ -83,7 +83,7 @@
 
   <!-- Code board: technology, architecture, implementation. Excerpts are real lines from the project,
        the strip below each one shows what the code does -->
-  <section class="sec paper pf-sec" aria-labelledby="pf-code">
+  <section class="sec paper pf-sec" id="code" data-part="Code" aria-labelledby="pf-code">
     <h2 id="pf-code">Ein Blick in den Code</h2>
     <p class="pf-lead">Datei auswählen: oben der echte Code, darunter das Ergebnis.</p>
     <div class="pf-board pf-cols">
@@ -153,7 +153,7 @@
   </section>
 
   <!-- Testing: left the output of tools/check_site.py for a broken and a fixed commit, right what is tested by hand -->
-  <section class="sec paper pf-sec" aria-labelledby="pf-test">
+  <section class="sec paper pf-sec" id="tests" data-part="Tests" aria-labelledby="pf-test">
     <h2 id="pf-test">So teste ich</h2>
     <p class="pf-lead">Was ein Skript prüfen kann, prüft ein Skript. Den Rest teste ich im Browser.</p>
     <div class="pf-board pf-tests">
@@ -188,7 +188,7 @@
   </section>
 
   <!-- Technical decisions: reason and trade-off for each -->
-  <section class="sec paper pf-sec" aria-labelledby="pf-dec">
+  <section class="sec paper pf-sec" id="decisions" data-part="Entscheidungen" aria-labelledby="pf-dec">
     <h2 id="pf-dec">Technische Entscheidungen</h2>
     <p class="pf-lead">Jede hat einen Grund und einen Nachteil, den ich in Kauf nehme.</p>
     <ol class="pf-board pf-decs">
@@ -200,7 +200,7 @@
   </section>
 
   <!-- Design system: real tokens and components of this site -->
-  <section class="sec paper pf-sec" aria-labelledby="pf-ds">
+  <section class="sec paper pf-sec" id="system" data-part="Designsystem" aria-labelledby="pf-ds">
     <h2 id="pf-ds">Designsystem</h2>
     <p class="pf-lead">Wenige Bausteine, aus denen jede Seite besteht.</p>
     <div class="pf-board pf-ds">
@@ -242,7 +242,7 @@
   </section>
 
   <!-- Learnings -->
-  <section class="sec paper pf-sec" aria-labelledby="pf-learn">
+  <section class="sec paper pf-sec" id="learned" data-part="Gelernt" aria-labelledby="pf-learn">
     <h2 id="pf-learn">Was ich gelernt habe</h2>
     <p class="pf-lead">Drei Dinge, die ich ins nächste Projekt mitnehme.</p>
     <ol class="pf-board pf-learn">
@@ -251,11 +251,13 @@
       <li class="pf-panel"><div class="pf-ba" aria-hidden="true"><span class="pill on"><span class="eq"><i></i><i></i><i></i><i></i></span>ton an</span><svg class="arr" viewBox="0 0 40 10"><path d="M0 5h38M33 1l5 4-5 4"/></svg><span class="pill"><span class="eq"><i></i><i></i><i></i><i></i></span>ton aus</span></div><h3>Feedback zählt mehr als Geschmack</h3><p>Ich mochte die Musik beim Öffnen. Andere nicht. Jetzt entscheidet jeder selbst.</p></li>
     </ol>
   </section>
+  <p class="to-top"><a href="#hero" data-top>( nach oben ↑ )</a></p>
   <footer class="legal"><a href="impressum.html">( impressum )</a><a href="datenschutz.html">( datenschutz )</a></footer>
 </main>
 
 <script src="sound.js?v=02389896"></script>
 <script src="pixel.js?v=55c267be"></script>
+<script src="case.js?v=6e82c17c"></script>
 <script>
 /* Hero video: plays muted in a loop; the pause button also stops the stack line (motion longer than 5 s).
    With reduced motion nothing autoplays and the button starts the video instead. */

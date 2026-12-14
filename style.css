@@ -1560,6 +1560,25 @@ body.page-pf .st-u{text-decoration:underline;text-underline-offset:4px}
 body.page-pf .st-f{outline:2px solid var(--pf-focus);outline-offset:2px;border-radius:4px}
 
 /* Technical decisions */
+body.page-pf .to-top{margin-top:var(--space-4)}
+body.page-pf .to-top a{color:var(--color-text)}
+@media (max-width:900px){body.page-pf .pf-sec{scroll-margin-top:20px}}   /* keeps the heading clear of the section bar */
+/* Not enough margin next to the boards: section bar shows dots only, names on hover and keyboard focus */
+@media (min-width:901px) and (max-width:1439px){
+  body.page-pf .rail:not(:hover):not(:focus-within) a[aria-current] span{max-width:0}
+  body.page-pf .rail:not(:hover):not(:focus-within) a{gap:0}
+}
+/* Intro: keywords, statement, facts and video appear one after another on load (CSS only, so nothing stays hidden without JavaScript) */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes pf-in{from{opacity:0;translate:0 22px}}
+  body.page-pf .pf-keys,body.page-pf .pf-sub,body.page-pf .pf-meta > div,body.page-pf .pf-stage,body.page-pf .pf-bar{animation:pf-in .8s var(--ease) backwards}
+  body.page-pf .pf-sub{animation-delay:.15s}
+  body.page-pf .pf-meta > div:nth-child(1){animation-delay:.3s}
+  body.page-pf .pf-meta > div:nth-child(2){animation-delay:.42s}
+  body.page-pf .pf-meta > div:nth-child(3){animation-delay:.54s}
+  body.page-pf .pf-stage{animation-delay:.66s}
+  body.page-pf .pf-bar{animation-delay:.78s}
+}
 /* Testing: terminal output and the list of manual checks */
 body.page-pf .pf-tests{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
 body.page-pf .pf-term{padding:14px var(--space-2);background:var(--pf-board);font-family:var(--font-mono);font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}

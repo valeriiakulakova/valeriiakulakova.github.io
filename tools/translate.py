@@ -15,7 +15,6 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 # Shared by all pages
 COMMON = [
     ('<html lang="de">', '<html lang="en">'),
-    ('Hauptnavigation, oben fixiert', 'Main navigation, pinned to top'),
     ('aria-label="Hauptnavigation"', 'aria-label="Main navigation"'),
     ('( start )', '( home )'),
     ('( projekte )', '( projects )'),
@@ -270,8 +269,10 @@ PAGES["case-resway.html"] = [
      'The lo-fi asked how starting could feel more interactive. The hi-fi answers with just the next routine, as a card on top.'),
     # The app
     ('>Die App</h2>', '>The app</h2>'),
-    ("[['problem','Problem'],['process','Prozess'],['overview','Die App'],['testing','Testing'],['measure','Messen'],['ai','KI'],['learnings','Learnings']]",
-     "[['problem','Problem'],['process','Process'],['overview','The app'],['testing','Testing'],['measure','Metrics'],['ai','AI'],['learnings','Learnings']]"),
+    ('data-part="Prozess"', 'data-part="Process"'),
+    ('data-part="Die App"', 'data-part="The app"'),
+    ('data-part="Messen"', 'data-part="Metrics"'),
+    ('data-part="KI"', 'data-part="AI"'),
     ('Bildschirmaufnahme des Hi-Fi-Prototyps ohne Ton: Restart einrichten, Heute, Zeitsprung und Wochenabschluss.',
      'Screen recording of the hi-fi prototype, no sound: setting up a restart, Today, a time jump and the end of the week.'),
     ('Video pausieren', 'Pause video'),
@@ -382,9 +383,6 @@ PAGES["case-resway.html"] = [
     ('<b>Ausbauen</b><span>Routine-Modus und die Logik für Statistiken ergänzen.</span>',
      '<b>Expand</b><span>Add routine mode and the logic behind the stats.</span>'),
     ('( nach oben ↑ )', '( back to top ↑ )'),
-    ('<span class="pt-l">nach oben </span>', '<span class="pt-l">back to top </span>'),
-    ("'aria-label','Nach oben'", "'aria-label','Back to top'"),
-    ("'aria-label','Abschnitte'", "'aria-label','Sections'"),
     # Text inside scripts (clickable phone, level picker)
     ('( ← zurück )', '( ← back )'),
     ('( weiter → )', '( next → )'),
@@ -519,6 +517,11 @@ PAGES["case-portfolio.html"] = [
     ('<dt>Tastatur</dt><dd>Alles erreichbar, der Fokus immer sichtbar.</dd>', '<dt>Keyboard</dt><dd>Everything within reach, focus always visible.</dd>'),
     ('<dt>Ton und Video</dt><dd>Startet, stoppt und läuft beim Seitenwechsel weiter.</dd>', '<dt>Sound and video</dt><dd>Starts, stops and keeps playing from page to page.</dd>'),
     ('<dt>Weniger Bewegung</dt><dd>Wer Animationen im System ausschaltet, sieht alles sofort.</dd>', '<dt>Reduced motion</dt><dd>Turn off animations in your system and everything shows right away.</dd>'),
+    ('data-part="Arbeitsweise"', 'data-part="Process"'),
+    ('data-part="Entscheidungen"', 'data-part="Decisions"'),
+    ('data-part="Designsystem"', 'data-part="Design system"'),
+    ('data-part="Gelernt"', 'data-part="Learned"'),
+    ('( nach oben ↑ )', '( back to top ↑ )'),
 ]
 
 # Links between pages point to the English versions; legal notice and privacy stay German.
