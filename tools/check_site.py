@@ -3,7 +3,7 @@
 It looks at exactly what is being committed, not at the working files.
 Usage: python3 tools/check_site.py
 """
-import hashlib, os, re, shutil, subprocess, sys, tempfile
+import hashlib, os, posixpath, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 from urllib.parse import unquote
 
@@ -51,20 +51,28 @@ class Site:
         with open(os.path.join(self.root, f), encoding="utf-8") as h: return h.read()
 
 
+def resolve(f, path):
+    """Path of a link inside file f, seen from the site root (en/about.html + ../media/x.jpg = media/x.jpg)."""
+    path = unquote(path.split("?")[0])
+    if not path: return f
+    full = path.lstrip("/") if path.startswith("/") else posixpath.join(posixpath.dirname(f), path)
+    if full == "" or full.endswith("/"): full += "index.html"
+    return posixpath.normpath(full)
+
+
 def links_and_files(site):
     for f, page in site.pages.items():
         for link in sorted(page.links):
             if EXTERNAL.match(link): continue
             path, _, anchor = link.partition("#")
-            path = unquote(path.split("?")[0]) or f
-            if path in ("./", "/"): path = "index.html"
+            path = resolve(f, path)
             if path not in site.files: yield f"broken link: {path} in {f}"
             elif anchor and path in site.pages and anchor not in site.pages[path].ids: yield f"missing anchor: {link} in {f}"
     # Media paths inside scripts and styles
     for f in sorted(site.files):
         if not f.endswith((".html", ".css", ".js")): continue
-        for path in sorted(set(re.findall(r"""["'(](media/[^"'()?#$<>…\s]+\.[a-z0-9]+)""", site.read(f)))):
-            if unquote(path) not in site.files: yield f"missing file: {path} in {f}"
+        for path in sorted(set(re.findall(r"""["'(]((?:\.\./)*media/[^"'()?#$<>…\s]+\.[a-z0-9]+)""", site.read(f)))):
+            if resolve(f, path) not in site.files: yield f"missing file: {path} in {f}"
 
 
 def one_h1_per_page(site):
@@ -76,7 +84,7 @@ def translations(site):
     """Builds the English pages again: finds missing, outdated and hand-edited translations."""
     with tempfile.TemporaryDirectory() as tmp:
         for f in site.pages:
-            if not f.endswith("-en.html"):
+            if "/" not in f:
                 with open(os.path.join(tmp, f), "w", encoding="utf-8") as h: h.write(VERSION.sub("", site.read(f)))
         r = subprocess.run([sys.executable, os.path.join(site.root, "tools", "translate.py"), tmp],
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True,
@@ -86,7 +94,7 @@ def translations(site):
             return
         built = Site(tmp)
         for f in built.pages:
-            if not f.endswith("-en.html"): continue
+            if not f.startswith("en/"): continue
             if f not in site.pages: yield f"{f} is missing"
             elif built.read(f) != VERSION.sub("", site.read(f)): yield f"{f} does not match the German page"
 
@@ -94,7 +102,8 @@ def translations(site):
 def version_numbers(site):
     """The ?v= number must match the file, otherwise browsers keep the old CSS."""
     for f in site.pages:
-        for asset, version in re.findall(r'(?:src|href)="([\w.-]+)\?v=([0-9a-f]+)"', site.read(f)):
+        for link, version in re.findall(r'(?:src|href)="([\w./-]+\.(?:css|js))\?v=([0-9a-f]+)"', site.read(f)):
+            asset = resolve(f, link)
             if asset not in site.files: continue
             with open(os.path.join(site.root, asset), "rb") as h: now = hashlib.sha1(h.read()).hexdigest()[:8]
             if now != version: yield f"outdated version number: {asset} in {f}"

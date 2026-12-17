@@ -17,7 +17,7 @@
      Sound.gather(k)    dots gather into the year: fine drops, then a tone (k 0 … 1 = pitch)
      Sound.scatter()    dots fly back: soft, falling rush
      Sound.drift(x)     very quiet rustle while scrolling (0 … 1), About
-   Page music: <body data-music="media/sounds/….mp3"> starts quietly once sound is unlocked,
+   Page music: <body data-music="media/sounds/….mp3"> (en/ pages: ../media/…) starts quietly once sound is unlocked,
    loops, and crossfades smoothly into the next page's music on page change. */
 (function () {
   let ctx = null, on = false, noise = null, bedGain = null, bedFilter = null;
@@ -106,7 +106,8 @@
     });
   }
   async function syncMusic() {
-    const src = (document.body && document.body.dataset.music) || '';
+    const rel = (document.body && document.body.dataset.music) || '';
+    const src = rel && new URL(rel, location.href).href;   // full address: de and en pages (en/) share the same track
     if (!musicOn || !src || !ctx) { musicGen++; stopMusic(); return; }
     if (music && music.src === src && !music.stopping) return;      // already playing for this page
     if (src === finishedSrc) return;                                 // played once, now silent
@@ -295,16 +296,17 @@
     let langKey = '';
     labels.push(() => {
       const en = isEn();
-      const file = (location.pathname.split('/').pop() || 'index.html');
-      const base = file.replace(/-en\.html$/, '.html');
+      // German pages are in the root folder, English ones in en/ with the same file name
+      const base = (location.pathname.split('/').pop() || 'index.html');
+      const deFile = '../' + base;
       // Imprint and privacy policy exist only in German: "en" leads to the English home page there
-      const enFile = /^(impressum|datenschutz)\.html$/.test(base) ? 'index-en.html' : base.replace(/\.html$/, '-en.html');
+      const enFile = /^(impressum|datenschutz)\.html$/.test(base) ? 'en/index.html' : 'en/' + base;
       const key = (en ? 'en' : 'de') + base;
       if (key === langKey) return; langKey = key;   // rebuild only when page or language changes
       lang.setAttribute('aria-label', en ? 'Language' : 'Sprache');
       const cur = (code, label) => '<span class="cur" lang="' + code + '" aria-current="true" title="' + label + '">' + code + '</span>';
       const link = (code, href, label) => '<a href="' + href + '" hreflang="' + code + '" lang="' + code + '" aria-label="' + label + '">' + code + '</a>';
-      lang.innerHTML = en ? link('de', base, 'Deutsche Version') + cur('en', 'English')
+      lang.innerHTML = en ? link('de', deFile, 'Deutsche Version') + cur('en', 'English')
                           : cur('de', 'Deutsch') + link('en', enFile, 'English version');
     });
     dock.append(lang, pill);

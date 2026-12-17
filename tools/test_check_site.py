@@ -57,23 +57,31 @@ class CheckSite(unittest.TestCase):
         self.assertIn("translations", self.failed())
 
     def test_english_page_edited_by_hand(self):
-        self.replace("case-portfolio-en.html", "What I learned", "My learnings")
+        self.replace("en/case-portfolio.html", "What I learned", "My learnings")
         self.assertIn("translations", self.failed())
 
     def test_css_changed_without_new_version_number(self):
-        self.add("style.css", "/* change */\n")
+        self.add("css/style.css", "/* change */\n")
         self.assertIn("version numbers", self.failed())
+
+    def test_broken_link_in_english_page(self):
+        self.replace("en/about.html", 'href="../impressum.html"', 'href="impressum.html"')
+        self.assertIn("links and files", self.failed())
+
+    def test_missing_font_in_css_folder(self):
+        os.remove(os.path.join(self.root, "media/fonts/Urbanist-VariableFont_wght.ttf"))
+        self.assertIn("links and files", self.failed())
 
     def test_env_file(self):
         self.add(".env", "KEY=1\n")
         self.assertIn("no secrets", self.failed())
 
     def test_token_in_script(self):
-        self.add("cursor.js", "// ghp_" + "a" * 36 + "\n")
+        self.add("js/cursor.js", "// ghp_" + "a" * 36 + "\n")
         self.assertIn("no secrets", self.failed())
 
     def test_password_in_script(self):
-        self.add("cursor.js", "const pass" + "word = 'example-only';\n")
+        self.add("js/cursor.js", "const pass" + "word = 'example-only';\n")
         self.assertIn("no secrets", self.failed())
 
 

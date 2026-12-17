@@ -1,4 +1,4 @@
-"""Builds the English pages (*-en.html) from the German ones.
+"""Builds the English pages (en/*.html) from the German ones.
 
 Each German page is copied and its text replaced sentence by sentence from the tables below.
 Structure, code and images stay the same.
@@ -8,7 +8,7 @@ the English version has to be updated here first.
 
 Usage: python3 tools/translate.py <folder with the German pages>
 """
-import re, sys
+import os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
@@ -524,8 +524,15 @@ PAGES["case-portfolio.html"] = [
     ('( nach oben ↑ )', '( back to top ↑ )'),
 ]
 
-# Links between pages point to the English versions; legal notice and privacy stay German.
-LINK = re.compile(r'((?:href)=")(index|about|case-resway|case-portfolio|contact|projekte)\.html((?:#[^"]*)?")')
+# The English pages live in en/ with the same file names. Links between translated pages stay as they are
+# (same folder), everything else (media/, css/, js/, legal notice and privacy, which stay German) gets "../".
+TRANSLATED = {p for p in PAGES}
+URL = re.compile(r'((?:src|href|poster|data-music)=")([^"]*)(")')
+
+def to_en(url):
+    if not url or url.startswith(("#", "/", "../")) or re.match(r"[a-z][a-z0-9+.-]*:", url, re.I): return url
+    return url if url.split("#")[0] in TRANSLATED else "../" + url
+
 # German words that should not be left in the result (rough check)
 GERMAN = re.compile(r'\b(und|oder|nicht|eine?|der|die|das|mit|für|nach|über|wird|ist|sind|Wiedereinstieg|Routinen|Ansehen|ansehen)\b|[äöüß]')
 
@@ -543,13 +550,14 @@ for page, pairs in PAGES.items():
             if (de, en) in COMMON: continue   # not every page uses all of COMMON
             print(f"MISSING in {page}: {de[:90]}"); ok = False; continue
         t = t.replace(de, en)
-    t = LINK.sub(lambda m: m.group(1) + m.group(2) + '-en.html' + m.group(3), t)
-    out = page.replace('.html', '-en.html')
+    t = URL.sub(lambda m: m.group(1) + to_en(m.group(2)) + m.group(3), t)
+    out = "en/" + page
     left = [s for s in visible(t) if GERMAN.search(s) and 'Valeriia' not in s[:9]]
     # names that stay German on purpose
     left = [s for s in left if not re.fullmatch(r'Digitale Leute School · Munich|TH Rosenheim · Ledvance', s)]
     for s in left: print(f"CHECK ({out}): {s[:100]}")
-    old = open(f"{ROOT}/{out}", encoding="utf-8").read() if __import__("os").path.exists(f"{ROOT}/{out}") else ""
+    os.makedirs(f"{ROOT}/en", exist_ok=True)
+    old = open(f"{ROOT}/{out}", encoding="utf-8").read() if os.path.exists(f"{ROOT}/{out}") else ""
     if old != t:
         open(f"{ROOT}/{out}", "w", encoding="utf-8").write(t); print("built", out)
 sys.exit(0 if ok else 1)
