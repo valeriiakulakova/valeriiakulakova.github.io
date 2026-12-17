@@ -510,7 +510,7 @@ PAGES["case-portfolio.html"] = [
     ('So teste ich', 'How I test'),
     ('Was ein Skript prüfen kann, prüft ein Skript. Den Rest teste ich im Browser.', 'If a script can check it, a script does. I test the rest in the browser.'),
     ('Automatisch, vor jedem Commit', 'Automatic, before every commit'),
-    ('Auch die Prüfung ist getestet: 12 Tests, die meisten bauen absichtlich einen Fehler ein. Nach jedem Push läuft alles noch einmal auf GitHub.', 'The checks are tested too: 12 tests, most of them break something on purpose. After every push, it all runs again on GitHub.'),
+    ('Auch die Prüfung ist getestet: 14 Tests, die meisten bauen absichtlich einen Fehler ein. Nach jedem Push läuft alles noch einmal auf GitHub.', 'The checks are tested too: 14 tests, most of them break something on purpose. After every push, it all runs again on GitHub.'),
     ('Skript und Tests auf GitHub', 'Script and tests on GitHub'),
     ('Von Hand, im Browser', 'By hand, in the browser'),
     ('Vom kleinen Handy mit 320 px bis zum großen Bildschirm.', 'From a small 320 px phone to a large screen.'),

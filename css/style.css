@@ -1647,8 +1647,8 @@ body.page-pf .legal a,body.page-pf .legal a:hover{color:var(--rs-muted)}
   body.page-pf .pf-tech{display:flex}
   body.page-pf .pf-stack{margin-top:var(--space-2)}
   /* File names as a compact two-column grid, so the code stays close to the tap */
-  body.page-pf .pf-tree{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
-  body.page-pf .pf-tree button{padding:0 4px 0 10px;font-size:.75rem;overflow-wrap:anywhere}
+  body.page-pf .pf-tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.page-pf .pf-tree button{padding:0 4px 0 10px;font-size:.75rem;overflow-wrap:break-word}
   body.page-pf .pf-tree .fi{display:none}
   body.page-pf .pf-portrait{grid-column:1;grid-row:auto}
   body.page-pf .pf-sw{min-height:0;grid-template-columns:minmax(0,1fr)}
